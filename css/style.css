@@ -1,1 +1,39 @@
+* {
+  box-sizing: border-box;
+}
 
+body {
+  display: flex;
+  /* justify-content: space-around; */
+  /* justify-content: space-around; */
+  align-items: center;
+  background-color: rgb(190, 180, 199);
+  width: 100%;
+  font-family: monospace;
+}
+
+.testCard {
+  min-width: 28vw;
+  width: 100%;
+  height: 40vw;
+  background-color: rgb(78, 78, 175);
+  color: white;
+}
+
+table {
+  min-width: 30vw;
+  width: 100%;
+  height: 30vw;
+  background-color: rgb(211, 156, 156);
+}
+
+tbody {
+  display: flex;
+  flex-direction: column;
+}
+
+tbody tr {
+  display: flex;
+  flex-direction: row;
+  font-size: 8px;
+}

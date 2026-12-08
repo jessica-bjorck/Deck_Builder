@@ -20,14 +20,38 @@ async function getCosmereWorlds() {
   const worlds = await response.json();
 
   console.log(worlds.results);
-  worlds.results.forEach((world) => {
-    const nameList = document.querySelector(".nameList");
-    const name = document.createElement("li");
-    name.textContent = world.name + ": " + world.system_name;
 
-    nameList.appendChild(name);
+  const table = document.querySelector("table");
+
+  worlds.results.forEach((world) => {
+    // Insert new tr in table
+    const row = table.insertRow(0);
+
+    // inser new td-element by column-index
+    const systemName = row.insertCell(0);
+    const name = row.insertCell(1);
+
+    // make the leftmost column bold --> seperate the two columns
+    systemName.style.fontWeight = "bold";
+    systemName.style.border = "solid blue 1px";
+    name.style.border = "solid blue 1px";
+
+    systemName.innerHTML = world.system_name + ": ";
+    name.innerHTML = world.name;
   });
 }
+
+//     const tableRow = document.querySelector(".rowContainer");
+//     const systemName = document.createElement("th");
+//     const name = document.createElement("td");
+//     systemName.textContent = world.system_name + ": ";
+//     name.textContent = world.name;
+//     tableRow.appendChild(systemName);
+//     // tableRow.appendChild(name);
+
+//     systemName.style.border = "solid 2px blue";
+//   });
+// }
 
 getCosmereWorlds();
 
