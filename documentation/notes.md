@@ -18,11 +18,16 @@
   - Books
   - Worlds
 - Test: if I can, by letting the user pick a world or a book, connect and filter which characters you can choose (Books has a subcategory Characters, so if you choose World – maybe link them through Books-api??)
+- test map()/filter() to connect/filter the characters based on book
+- make my own data (to have as foundation if there is no time to implement coppermind-api)
+- create deck by choosing character based on book or world, then get a custom deck/or randomized deck (basics -> then I can add more choices and more dynamic/interesting features if there is time within this project)
+- create my own illustrations for the cards (placeholder-pictures) as plan b, or combine with images from coppermind
 
 ## MAYBETODO
 
 - combine coppermind-api with cosmeretracker-api
 - dynamic change of api-endpoint
+- create different decks you can choose from to create your starter deck with more choices available
 
 ## NOTES ON DIFFERENT CONCEPTS
 
@@ -132,3 +137,13 @@ container.append(heading, text);
 3. Style: textContent, classList.add
 4. Listen: addEventListener
 5. DOM: appendChild
+
+### connect and filter two api-endpoints
+
+- .map()
+- .filter()
+- (...object) – spread operator
+- .filter(boolean)
+- ?./fallback (prohibit the site to crash when inconsistencies in api-data)
+- separate logic from fetch: function (that is not async) to filter results from fetch
+- with nested arrays: map() and replace id:s in nested array with the objects they references
