@@ -147,3 +147,31 @@ container.append(heading, text);
 - ?./fallback (prohibit the site to crash when inconsistencies in api-data)
 - separate logic from fetch: function (that is not async) to filter results from fetch
 - with nested arrays: map() and replace id:s in nested array with the objects they references
+
+### Snippets (for easier overview while testing)
+
+JAVASCRIPT
+
+#### console.groupCollapsed(); – to encapsulate console.logs in drop-down sections with Label
+
+```JavaScript
+console.groupCollapsed("worlds");
+console.log("Nathalis");
+console.log("Roshar");
+console.groupEnd();
+
+console.groupCollapsed("characters");
+console.log("Kaladin");
+console.log("Lift");
+console.groupEnd();
+```
+
+#### console.table(); – console.log "before" and "after" to compare results while debugging
+
+```JavaScript
+console.log("Before: ");
+console.table("Hello");
+
+console.log("After: ");
+console.table("Farewell");
+```
