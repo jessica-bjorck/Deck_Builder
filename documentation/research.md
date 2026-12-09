@@ -1,4 +1,4 @@
-# Tests: compare patterns in html
+# Tests to compare patterns in html
 
 ## CHARACTERS
 

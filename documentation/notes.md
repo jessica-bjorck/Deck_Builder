@@ -2,6 +2,16 @@
 
 ## TODO
 
+### Start Up
+
+- Markup- check syntax
+
+- Start with research-phase to know how and what data there is to use, before I make more intricate decisions concerning structure, functions, categories to use.
+
+- research possibility to fetch data from templates/infoboxes (containing facts and details about relevant things like character, book, magic system, fabrials) and if its content (which is not stored in an object or other form that lets me fetch key-values directly) is possible to
+
+- RESEARCH STRUCTURE AND SIMILARITIES BETWEEN DIF CHARS IN TEMPLATE:CAHARACTER (when wikitext rendered/changed to html format)
+
 ### Coppermind api
 
 - test if I can filter wich characters to choose from based on chosen book fetching data från text inside infobox "Book"
@@ -22,6 +32,8 @@
 - make my own data (to have as foundation if there is no time to implement coppermind-api)
 - create deck by choosing character based on book or world, then get a custom deck/or randomized deck (basics -> then I can add more choices and more dynamic/interesting features if there is time within this project)
 - create my own illustrations for the cards (placeholder-pictures) as plan b, or combine with images from coppermind
+- test map() and filter()
+- use async function with EventListener
 
 ## MAYBETODO
 
