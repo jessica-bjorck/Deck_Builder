@@ -1,9 +1,9 @@
-const apiUrl = "https://www.cosmeretracker.com/api";
-const apiUrlWorlds = "https://www.cosmeretracker.com/api/worlds";
+// const apiUrl = "https://www.cosmeretracker.com/api";
+// const apiUrlWorlds = "https://www.cosmeretracker.com/api/worlds";
 const cosmeretrackerCharacters =
-  "https://www.cosmeretracker.com/api/characters?pageSize=20&sort=name&include=relations";
-const cosmereTrackerWorlds =
-  "https://www.cosmeretracker.com/api/worlds?pageSize=20&sort=name&include=relations";
+  "https://www.cosmeretracker.com/api/characters?pageSize=30&sort=name&include=relations";
+// const cosmereTrackerWorlds =
+//   "https://www.cosmeretracker.com/api/worlds?pageSize=20&sort=name&include=relations";
 const cosmereTrackerBooks =
   "https://www.cosmeretracker.com/api/books?pageSize=20&sort=title&include=relations";
 // const mediaWiki = async function getAPI() {
@@ -15,31 +15,31 @@ const cosmereTrackerBooks =
 // };
 
 // get worlds: name and system-name
-async function getCosmereWorlds() {
-  const response = await fetch(cosmereTrackerWorlds);
-  const worlds = await response.json();
+// async function getCosmereWorlds() {
+//   const response = await fetch(cosmereTrackerWorlds);
+//   const worlds = await response.json();
 
-  console.log(worlds.results);
+//   console.log(worlds.results);
 
-  const table = document.querySelector("table");
+//   const table = document.querySelector("table");
 
-  worlds.results.forEach((world) => {
-    // Insert new tr in table
-    const row = table.insertRow(0);
+//   worlds.results.forEach((world) => {
+//     // Insert new tr in table
+//     const row = table.insertRow(0);
 
-    // inser new td-element by column-index
-    const systemName = row.insertCell(0);
-    const name = row.insertCell(1);
+//     // inser new td-element by column-index
+//     const systemName = row.insertCell(0);
+//     const name = row.insertCell(1);
 
-    // make the leftmost column bold --> seperate the two columns
-    systemName.style.fontWeight = "bold";
-    systemName.style.border = "solid blue 1px";
-    name.style.border = "solid blue 1px";
+//     // make the leftmost column bold --> seperate the two columns
+//     systemName.style.fontWeight = "bold";
+//     systemName.style.border = "solid blue 1px";
+//     name.style.border = "solid blue 1px";
 
-    systemName.innerHTML = world.system_name + ": ";
-    name.innerHTML = world.name;
-  });
-}
+//     systemName.innerHTML = world.system_name + ": ";
+//     name.innerHTML = world.name;
+//   });
+// }
 
 //     const tableRow = document.querySelector(".rowContainer");
 //     const systemName = document.createElement("th");
@@ -53,49 +53,67 @@ async function getCosmereWorlds() {
 //   });
 // }
 
-getCosmereWorlds();
+// getCosmereWorlds();
 
-async function getCosmereBooks() {
-  const response = await fetch(cosmereTrackerBooks);
-  const books = await response.json();
+// async function getCosmereBooks() {
+//   const response = await fetch(cosmereTrackerBooks);
+//   const books = await response.json();
 
-  books.results.forEach((book) => {
-    console.log(book.title);
-  });
-}
+//   async function getCharactersByWorld() {
+//     const response = await fetch(cosmeretrackerCharacters);
+//     const characters = await response.json();
 
-getCosmereBooks();
+//     characters.results.forEach((character) => {
+//       console.log(character.id);
+//       return character.id;
+//     });
+//   }
+//   getCharactersByWorld();
+//   books.results.forEach((book) => {
+//     if (
+//       book.characters[
+//         "/api/characters/8c12e50c-700c-5dd3-8c14-67022184abd1"
+//       ] === character.id
+//     ) {
+//       console.log("success!");
+//     } else {
+//       console.log("error!");
+//     }
+//   });
+// }
 
-async function getCosmereCharacters() {
-  const response = await fetch(cosmeretrackerCharacters);
-  const characters = await response.json();
+// getCosmereBooks();
 
-  characters.results.forEach((character) => {
-    const ul = document.querySelector(".characters");
+// async function getCosmereCharacters() {
+//   const response = await fetch(cosmeretrackerCharacters);
+//   const characters = await response.json();
 
-    const li = document.createElement("li");
-    li.textContent = character.name;
+//   characters.results.forEach((character) => {
+//     const ul = document.querySelector(".characters");
 
-    ul.appendChild(li);
-  });
-}
+//     const li = document.createElement("li");
+//     li.textContent = character.name;
+
+//     ul.appendChild(li);
+//   });
+// }
 
 // TODO: filter characters by book/world?
-function getWorldCharacters() {
-  //   getCosmereWorlds();
-  //   getCosmereBooks();
-  //   getCosmereCharacters();
+// function getWorldCharacters() {
+//   //   getCosmereWorlds();
+//   //   getCosmereBooks();
+//   //   getCosmereCharacters();
 
-  books.results.title = "Elantris";
-  if (
-    worlds.results.books.title === "Elantris" &&
-    books.results.title === "Elantris"
-  ) {
-    console.log("Elantris: " + characters.results.name);
-  }
-}
-console.log("Elantris: character");
-getWorldCharacters();
+//   books.results.title = "Elantris";
+//   if (
+//     worlds.results.books.title === "Elantris" &&
+//     books.results.title === "Elantris"
+//   ) {
+//     console.log("Elantris: " + characters.results.name);
+//   }
+// }
+// console.log("Elantris: character");
+// getWorldCharacters();
 // function getWorldCharacters() {
 //   getCosmereWorlds();
 //   getCosmereBooks();
@@ -118,24 +136,24 @@ getWorldCharacters();
 //   console.log(wiki);
 // }
 
-async function getWorlds() {
-  const response = await fetch(apiUrlWorlds);
-  console.log(response);
+// async function getWorlds() {
+//   const response = await fetch(apiUrlWorlds);
+//   console.log(response);
 
-  const worlds = await response.json();
+//   const worlds = await response.json();
 
-  const nalthis = worlds.results[2].system_name;
-  console.log(worlds);
-  console.log(nalthis);
-  console.log(worlds.results[2].system_name);
-  console.log(worlds.results[5].name);
-  console.log(worlds.results[5].system_name);
-  const p = document.querySelector("p");
+//   const nalthis = worlds.results[2].system_name;
+//   console.log(worlds);
+//   console.log(nalthis);
+//   console.log(worlds.results[2].system_name);
+//   console.log(worlds.results[5].name);
+//   console.log(worlds.results[5].system_name);
+//   const p = document.querySelector("p");
 
-  p.textContent = nalthis;
-  return nalthis;
-}
-getWorlds();
+//   p.textContent = nalthis;
+//   return nalthis;
+// }
+// getWorlds();
 // getMediaWiki();
 
 // const testworld = api.results;
@@ -145,3 +163,36 @@ getWorlds();
 // console.log(testworld);
 
 // worlds.textContent += "world";
+async function getCharactersByWorld() {
+  const response = await fetch(cosmeretrackerCharacters);
+  return response.json();
+}
+
+async function getCosmereBooks() {
+  const response = await fetch(cosmereTrackerBooks);
+  return response.json();
+}
+
+async function filterCharactersByBook() {
+  const [characters, books] = await Promise.all([
+    getCharactersByWorld(),
+    getCosmereBooks(),
+  ]);
+  console.log("books", books);
+  books.results.forEach((book) => {
+    characters.results.forEach((character) => {
+      if (
+        book.url == character.books[1] &&
+        character.url == "/api/characters/ea4a7651-1693-5e64-857f-301d87a758c2"
+      ) {
+        console.log();
+      } else {
+        console.log("error!");
+      }
+    });
+  });
+}
+
+getCharactersByWorld();
+getCosmereBooks();
+filterCharactersByBook();
