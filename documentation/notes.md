@@ -4,6 +4,8 @@
 
 ### Start Up
 
+- Add catch() (handle errors)
+
 - Markup- check syntax
 
 - Start with research-phase to know how and what data there is to use, before I make more intricate decisions concerning structure, functions, categories to use.
