@@ -6,7 +6,7 @@
 // !!!!!! // = test-importance-separator
 //
 
-// TODO NEXT: continue on row 82, print id:s with map()
+// TODO NEXT: syntax for usinf find inside map
 
 // API-URLer //
 
@@ -99,12 +99,27 @@ async function logWorldCharactersId() {
   console.log(bookCharactersIds);
   console.groupEnd();
 }
-
 // ------------------------------------------------------------ //
 
 // Combine map() and find() => return array with character-objects
 
-book.characters.map((character) => character.find());
+async function getCharacterObjects() {
+  let [characters, bookCharactersIds] = await Promise.all([
+    getCosmereCharacters(),
+    logWorldCharactersId(),
+  ]);
+
+  characters = characters.results;
+
+  const characterObjects = characters.map((character) => {
+    character.find((character) => character.id == bookCharactersIds);
+    console.log(characterObjects);
+  });
+}
+
+// characters.map((character) =>
+//     character.find((character) => character.id == bookCharactersIds),
+//   );
 
 // ------------------------------------------------------------ //
 
@@ -346,6 +361,7 @@ function getWorldCharacters() {
 getCosmereBooks();
 getCosmereCharacters();
 findCharacterById();
-logWorldCharactersId(1);
+getCharacterObjects();
+logWorldCharactersId();
 // if i use a parameter in function -> search for specific id – relevant or not??
 // logWorldCharactersId(1);
