@@ -6,6 +6,8 @@
 // !!!!!! // = test-importance-separator
 //
 
+// TODO NEXT: continue on row 82, print id:s with map()
+
 // API-URLer //
 
 // coppermind //
@@ -48,45 +50,144 @@ async function getMediaWiki() {
 
 // COSMERETRACKER //
 
-// books //
-
 // !!!!!!!!!!!!!!!--TESTS--!!!!!!!!!!!!!!! //
 
-// !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! //
-
+// fetch books
 async function getCosmereBooks() {
   const response = await fetch(cosmereTrackerBooks);
-  return response.json();
+  let books = response.json();
+  return books;
 }
 
 // ------------------------------------------------------------ //
 
-async function filterCharactersByBook() {
-  const [characters, books] = await Promise.all([
-    getCharactersByWorld(),
-    getCosmereBooks(),
-  ]);
-  console.log("books", books);
-  books.results.forEach((book) => {
-    characters.results.forEach((character) => {
-      if (
-        book.url == character.books[1] &&
-        character.url == "/api/characters/ea4a7651-1693-5e64-857f-301d87a758c2"
-      ) {
-        console.log();
-      } else {
-        console.log("error!");
-      }
-    });
+// Test-function: find character by id with find()
+
+async function findCharacterById() {
+  let [characters] = await Promise.all([getCosmereCharacters()]);
+
+  characters = characters.results;
+
+  const characterById = characters.find((character) => {
+    return character.id == "ea4a7651-1693-5e64-857f-301d87a758c2";
   });
+
+  console.groupCollapsed("Find by ID");
+  console.log(characterById);
+  console.groupEnd();
 }
+
+// ------------------------------------------------------------ //
+
+// Test: map() on worlds.characters, print id
+async function logWorldCharactersId() {
+  // implement/get access to promise - worlds
+  let [books] = await Promise.all([getCosmereBooks()]);
+
+  books = books.results;
+
+  const bookCharactersIds = books.map((book) =>
+    book.characters.map((character) => {
+      return `${book.title}: ${character}`;
+    }),
+  );
+
+  //   const worldCharactersIds = worlds[n].characters.map((character) => {
+  //     return character;
+  //   });
+  console.groupCollapsed("Books: Character-Id:s");
+  console.log(bookCharactersIds);
+  console.groupEnd();
+}
+
+// ------------------------------------------------------------ //
+
+// Combine map() and find() => return array with character-objects
+
+book.characters.map((character) => character.find());
+
+// ------------------------------------------------------------ //
+
+// Create a world-object containing the returned array
+// ------------------------------------------------------------ //
+
+// Wrap world-objects in an outer map()-function
+
+// !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! //
+
+// books //
+
+// async function createBooksMap() {
+//   let [books, characters] = await Promise.all([
+//     getCosmereBooks(),
+//     getCosmereCharacters(),
+//   ]);
+//   books = books.results;
+//   characters = characters.results;
+
+//   const booksMap = books.map((book) =>
+//     book[3].map((char) => char == characters),
+//   );
+//   console.log(booksMap);
+//   //   async function createBooksMap() {
+//   let [characters] = await Promise.all([
+//     getCosmereCharacters(),
+//   ]);
+
+//     characters = characters.results;
+
+//   const charactersMap = characters.map((character) => {
+//     return {
+//       name: character.name,
+//       books: [
+//         characters.map((character) => {
+//           return {
+//             name: characters.name,
+//             id: characters.id,
+//       ],
+//     };
+//   });
+
+//   {
+//     return {
+//       id: book.id,
+//       title: book.title,
+//       bookCharacters: book.characters,
+//     };
+//   });
+
+//   const bookCharacters = mapBooks.bookCharacters.map((name) => {
+//     return {
+//       name: characters.name,
+//     };
+//   });
+
+//   const mapBookCharacters = books.characters.map();
+
+// ------------------------------------------------------------ //
+
+// async function filterCharactersByBook() {
+//     const [characters, books] = await Promise.all([
+//       getCharactersByWorld(),
+//       getCosmereBooks(),
+//     ]);
+//   console.log("books", books);
+//   books.results.forEach((book) => {
+//     characters.results.forEach((character) => {
+//       if (
+//         book.url == character.books[1] &&
+//         character.url == "/api/characters/ea4a7651-1693-5e64-857f-301d87a758c2"
+//       ) {
+//         console.log();
+//       } else {
+//         console.log("error!");
+//       }
+//     });
+//   });
+// }
 
 // ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ //
 // worlds //
-
-// !!!!!!!!!!!!!!!--TESTS--!!!!!!!!!!!!!!! //
-
-// !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! //
 
 async function getCosmereWorlds() {
   const response = await fetch(cosmereTrackerWorlds);
@@ -167,33 +268,30 @@ async function getWorlds() {
 //     });
 // }
 
-// ------------------------------------------------------------ //
+// ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ //
+// characters //
 
-getCosmereBooks();
+async function getCharactersByWorld() {
+  const response = await fetch(cosmeretrackerCharacters);
+  const characters = response.json();
+  return characters;
+}
+
+// ------------------------------------------------------------ //
 
 async function getCosmereCharacters() {
   const response = await fetch(cosmeretrackerCharacters);
   const characters = await response.json();
+  return characters;
 
-  characters.results.forEach((character) => {
-    const ul = document.querySelector(".characters");
+  //   characters.results.forEach((character) => {
+  //     const ul = document.querySelector(".characters");
 
-    const li = document.createElement("li");
-    li.textContent = character.name;
+  //     const li = document.createElement("li");
+  //     li.textContent = character.name;
 
-    ul.appendChild(li);
-  });
-}
-// ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ //
-// characters //
-
-// !!!!!!!!!!!!!!!--TESTS--!!!!!!!!!!!!!!! //
-
-// !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! //
-
-async function getCharactersByWorld() {
-  const response = await fetch(cosmeretrackerCharacters);
-  return response.json();
+  //     ul.appendChild(li);
+  //   });
 }
 
 // ------------------------------------------------------------ //
@@ -245,11 +343,9 @@ function getWorldCharacters() {
 // ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ //
 
 // FUNCTION CALLS
-// getCharactersByWorld();
-// getCosmereBooks();
-// filterCharactersByBook();
-// getCosmereWorlds();
-// getWorlds();
-// getMediaWiki();
-// getWorldCharacters();
-// getWorldCharacters();
+getCosmereBooks();
+getCosmereCharacters();
+findCharacterById();
+logWorldCharactersId(1);
+// if i use a parameter in function -> search for specific id – relevant or not??
+// logWorldCharactersId(1);
