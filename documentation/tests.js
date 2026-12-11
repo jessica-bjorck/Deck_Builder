@@ -6,19 +6,25 @@
 // !!!!!! // = test-importance-separator
 //
 
-// TODO NEXT: syntax for usin find inside map
+// TODO NEXT: make a function to fill urls with variable
+// & investigate coppermind further (max 1h maybe?)
+// then focus on cosmeretracker and sort characters by book
 
 // API-URLer //
 
 // coppermind //
 const apiUrl = "https://www.cosmeretracker.com/api";
+let search = "Kaladin";
+let pageid = 162;
+const coppermindSearchComponent = `https://coppermind.net/w/api.php?action=query&list=search&srsearch=//${encodeURIComponent(search)}&format=json&origin=*`;
+const coppermindPageId = `https://coppermind.net/w/api.php?action=query&prop=extracts&explaintext=1&exintro=1&pageids=${encodeURIComponent(pageid)}&formatversion=2&format=json&origin=*`;
 
 // ------------------------------------------------------------ //
 
 // cosmeretracker //
 const apiUrlWorlds = "https://www.cosmeretracker.com/api/worlds";
 // include=relations -> include nested references to each other --->worlds<--->books<--->characters<---
-const cosmeretrackerCharacters =
+const cosmereTrackerCharacters =
   "https://www.cosmeretracker.com/api/characters?pageSize=30&sort=name&include=relations";
 const cosmereTrackerWorlds =
   "https://www.cosmeretracker.com/api/worlds?pageSize=20&sort=name&include=relations";
@@ -30,22 +36,37 @@ const cosmereTrackerBooks =
 // COPPERMIND //
 const mediaWiki = async function getAPI() {
   const response = await fetch(apiUrl);
-  console.log(response);
 
   const api = await response.json();
-  console.log(api);
+  return api;
 };
 
 // ------------------------------------------------------------ //
 
 async function getMediaWiki() {
   const response = await fetch(mediaWiki);
-  console.log(response);
 
   const wiki = await response.json();
-  console.log(wiki);
+  return wiki;
+}
+// ------------------------------------------------------------ //
+
+async function getCoppermindName() {
+  const response = await fetch(coppermindSearchComponent);
+  const component = response.json();
+
+  return component;
 }
 
+// ------------------------------------------------------------ //
+
+async function getCoppermindPage() {
+  const response = await fetch(coppermindPageId);
+  const pageId = response.json();
+  return pageId;
+}
+
+getCoppermindPage();
 // ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ //
 
 // COSMERETRACKER //
@@ -57,10 +78,6 @@ async function getCosmereBooks() {
   const response = await fetch(cosmereTrackerBooks);
   const books = await response.json();
 
-  console.groupCollapsed("Original Books Array");
-  console.table(books.results);
-  console.groupEnd();
-
   return books;
 }
 
@@ -68,11 +85,19 @@ async function getCosmereBooks() {
 
 // fetch characters-array
 async function getCosmereCharacters() {
-  const response = await fetch(cosmeretrackerCharacters);
-  const characters = await response.json();
+  const response = await fetch(cosmereTrackerCharacters);
+  let characters = await response.json();
 
-  console.groupCollapsed("Original Characters Array");
-  console.table(characters.results);
+  characters = characters.results;
+
+  console.groupCollapsed(`Check Type - Array: characters`);
+
+  console.log({
+    value: characters,
+    type: typeof characters,
+    isArray: Array.isArray(characters),
+  });
+
   console.groupEnd();
 
   return characters;
@@ -89,23 +114,17 @@ async function findCharacterById() {
   const characterById = characters.find((character) => {
     return character.id == "ea4a7651-1693-5e64-857f-301d87a758c2";
   });
-
-  console.groupCollapsed("Find by ID");
-  console.log(characterById);
-  console.groupEnd();
 }
 
 // ------------------------------------------------------------ //
 
-async function mapIds() {
+async function mapTitles() {
   let books = await getCosmereBooks();
+  books = books.results;
 
-  const titles = books.map((book) => book.title);
-  console.log(titles);
+  const mapTitles = books.map((book) => book.title);
 
-  //   const characterObjects = books.map((book) =>
-  //     book.find((book) => book.name == "Kaladin"),
-  //   );
+  return mapTitles;
 }
 
 // ------------------------------------------------------------ //
@@ -125,51 +144,23 @@ async function logWorldCharactersId() {
   //   const worldCharactersIds = worlds[n].characters.map((character) => {
   //     return character;
   //   });
-  console.groupCollapsed("Books: Character-Id:s");
-  console.log(bookCharactersIds);
-  console.groupEnd();
 
   return bookCharactersIds;
 }
 // ------------------------------------------------------------ //
 
 // Combine map() and find() => return array with character-objects
-async function getCharacterObjects() {
-  let [characters, bookCharactersIds] = await Promise.all([
-    getCosmereCharacters(),
-    logWorldCharactersId(),
-  ]);
+async function getCharacterIdAndName() {
+  let characters = await getCosmereCharacters();
 
-  characters = characters.results;
-  bookCharactersIds;
+  //   characters = characters.results;
 
-  //   console.log(bookCharactersIds);
-
-  const characterObjects = characters.map((character) => {
-    console.groupCollapsed("Data Type: Characters");
-    console.log({
-      value: character,
-      type: typeof character,
-      isArray: Array.isArray(character),
-    });
-    console.groupEnd();
-
-    console.groupCollapsed(`Check Type - Array: characters`);
-
-    console.log({
-      value: characters,
-      type: typeof characters,
-      isArray: Array.isArray(characters),
-    });
-
-    console.groupEnd();
-
-    character.find((id) => {
-      return (id = bookCharactersIds);
-    });
+  console.log(characters);
+  let characterMap = characters.map((character) => {
+    console.log(character);
+    return { id: character.id, name: character.name };
   });
-  console.log("Objects: " + characterObjects);
-  return characterObjects;
+  console.log(characterMap);
 }
 
 // ------------------------------------------------------------ //
@@ -182,12 +173,15 @@ async function getCharacterObjects() {
 // ------------------------------------------------------------ //
 
 // FUNCTION CALLS
-getCosmereBooks();
-getCosmereCharacters();
-findCharacterById();
-getCharacterObjects();
-mapIds();
-logWorldCharactersId();
+// getCosmereBooks();
+// getCosmereCharacters();
+// findCharacterById();
+getCharacterIdAndName();
+// mapIds();
+// logWorldCharactersId();
+// mapTitles();
+
+// getCoppermindName();
 // !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! //
 
 // books //
@@ -321,7 +315,7 @@ logWorldCharactersId();
 //     const books = await response.json();
 
 //     async function getCharactersByWorld() {
-//         const response = await fetch(cosmeretrackerCharacters);
+//         const response = await fetch(cosmereTrackerCharacters);
 //         const characters = await response.json();
 
 //         characters.results.forEach((character) => {
