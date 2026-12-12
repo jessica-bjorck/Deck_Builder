@@ -162,6 +162,10 @@ container.append(heading, text);
 - separate logic from fetch: function (that is not async) to filter results from fetch
 - with nested arrays: map() and replace id:s in nested array with the objects they references
 
+### Return
+
+- Remember to ask myself what value I return, and how it corresponds to the structural level of the function
+
 ### Snippets (for easier overview while testing)
 
 JAVASCRIPT

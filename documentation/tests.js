@@ -76,7 +76,9 @@ getCoppermindPage();
 // fetch books-array
 async function getCosmereBooks() {
   const response = await fetch(cosmereTrackerBooks);
-  const books = await response.json();
+  let books = await response.json();
+
+  books = books.results;
 
   return books;
 }
@@ -90,15 +92,15 @@ async function getCosmereCharacters() {
 
   characters = characters.results;
 
-  console.groupCollapsed(`Check Type - Array: characters`);
+  //   console.groupCollapsed(`Check Type - Array: characters`);
 
-  console.log({
-    value: characters,
-    type: typeof characters,
-    isArray: Array.isArray(characters),
-  });
+  //   console.log({
+  //     value: characters,
+  //     type: typeof characters,
+  //     isArray: Array.isArray(characters),
+  //   });
 
-  console.groupEnd();
+  //   console.groupEnd();
 
   return characters;
 }
@@ -114,6 +116,7 @@ async function findCharacterById() {
   const characterById = characters.find((character) => {
     return character.id == "ea4a7651-1693-5e64-857f-301d87a758c2";
   });
+  return characterById;
 }
 
 // ------------------------------------------------------------ //
@@ -149,19 +152,236 @@ async function logWorldCharactersId() {
 }
 // ------------------------------------------------------------ //
 
-// Combine map() and find() => return array with character-objects
-async function getCharacterIdAndName() {
+// map()  => return array with characters-array with id and name
+
+async function getCharacterIdNameBooks() {
   let characters = await getCosmereCharacters();
 
-  //   characters = characters.results;
+  //   console.log(characters);
+  let characterMap = characters.map((character) => {
+    // console.log(character);
+    return {
+      id: character.id,
+      name: character.name,
+      books: character.books,
+    };
+  });
+  //   console.groupCollapsed(`Check Type - Array: characterMap`);
+
+  //   console.log({
+  //     value: characterMap,
+  //     type: typeof characterMap,
+  //     isArray: Array.isArray(characterMap),
+  //   });
+
+  //   console.groupEnd();
+
+  return characterMap;
+}
+
+// ------------------------------------------------------------ //
+
+// map() => return the nested array of books in character-array
+async function getcharacterBooks() {
+  const characters = await getCosmereCharacters();
 
   console.log(characters);
-  let characterMap = characters.map((character) => {
-    console.log(character);
-    return { id: character.id, name: character.name };
-  });
-  console.log(characterMap);
+
+  let characterBooks = characters.map((character) =>
+    character.books.map((bookIds) => {
+      console.log(bookIds);
+      return bookIds;
+    }),
+  );
+  console.log(characterBooks);
+  return characterBooks;
 }
+
+// ------------------------------------------------------------ //
+
+// -||- characters in books-array
+async function getBookCharacters() {
+  const books = await getCosmereBooks();
+
+  console.log(books);
+
+  let bookCharacters = books.map((book) =>
+    book.characters.map((characterIds) => {
+      //   console.table(characterIds);
+      return characterIds;
+    }),
+  );
+  //   console.log(bookCharacters);
+  return bookCharacters;
+}
+
+// ------------------------------------------------------------ //
+
+// map() => return books-array limited to id, name and books-array
+async function getBooksByIdNameCharacterIds() {
+  let books = await getCosmereBooks();
+
+  const booksMap = books.map((book) => {
+    return { id: book.id, title: book.title, characters: book.characters };
+  });
+  //   console.table(booksMap);
+  return booksMap;
+}
+
+// ------------------------------------------------------------ //
+
+// TODO: DEBUG WHY SOME OF VALUES RETURNS UNDEFINED, FIND AN OUTER STRUCTURE TO PLACE THE CONNECTED ARRAYS
+
+// combine map() and filter()
+async function insertCharacterObjectsInBooksMap(n) {
+  const booksMap = await getBooksByIdNameCharacterIds();
+  const characterMap = await getCharacterIdNameBooks();
+
+  const insertBookCharacters = booksMap.map((book) => {
+    return book.characters.map((characterObject) => {
+      characterObject = characterObject.slice(16);
+
+      return (characterObject = characterMap.find((character) => {
+        return character.id === characterObject;
+      }));
+    });
+  });
+  console.log("Result:", insertBookCharacters);
+  return insertBookCharacters;
+}
+
+async function placeContext(n) {
+  const insertArray = await insertCharacterObjectsInBooksMap();
+  const booksMap = await getBooksByIdNameCharacterIds();
+
+  console.groupCollapsed(`Check Type - Array: insertArray`);
+
+  console.log({
+    value: insertArray,
+    type: typeof insertArray,
+    isArray: Array.isArray(insertArray),
+  });
+
+  console.log(insertArray[7]);
+
+  console.groupEnd();
+
+  console.groupCollapsed(`Check Type - Array: booksMap`);
+
+
+//    TODO: Continue here!
+  console.log({
+    value: booksMap[7],
+    type: typeof booksMap,
+    isArray: Array.isArray(booksMap),
+  });
+  let newBooks = "";
+  console.groupEnd();
+  if (n === n) {
+    console.log(newBooks);
+    return (newBooks.map((n) => {
+        return 
+    }) booksMap[n].characters = insertArray[n]);
+  }
+  console.groupCollapsed(`Check Type - Array: newBooks`);
+
+  console.log({
+    value: newBooks,
+    type: typeof newBooks,
+    isArray: Array.isArray(newBooks),
+  });
+
+  console.groupEnd();
+
+  return newBooks;
+  //   console.groupCollapsed(`Check Type - Array: newBooks`);
+
+  //   console.log({
+  //     value: newBooks,
+  //     type: typeof newBooks,
+  //     isArray: Array.isArray(newBooks),
+  //   });
+
+  console.groupEnd();
+
+  return newBooks;
+
+  // return (book.characters = insertArray);
+  //   console.log(newBooks);
+  //   return newBooks;
+}
+placeContext(2);
+//   console.groupCollapsed(`Check Type - Array: booksMap`);
+
+//   console.log({
+//     value: booksMap,
+//     type: typeof booksMap,
+//     isArray: Array.isArray(booksMap),
+//   });
+
+//   console.groupEnd();
+//   console.groupCollapsed(`Check Type - Array: characterObject`);
+
+//   console.log({
+//     value: characterObject,
+//     type: typeof characterObject,
+//     length: characterObject.length,
+//     isArray: Array.isArray(characterObject),
+//   });
+
+//   console.groupEnd();
+// console.groupCollapsed(`Check Type - Array: character.id`);
+
+// console.log({
+//   value: character.id,
+//   type: typeof character.id,
+//   length: character.id.length,
+//   isArray: Array.isArray(character.id),
+// });
+
+// console.groupEnd();
+//   const insertCharacters = booksMap.map((book) =>
+//     book.characters.map((characterId) => {
+//       // Slice: removes '/api/characters/' in beginning -> extract id-number
+//       characterId = characterId.slice(16);
+
+//       //   console.groupCollapsed(`Check Type - Array: characterId`);
+
+//       //   console.log({
+//       //     value: characterId,
+//       //     type: typeof characterId,
+//       //     isArray: Array.isArray(characterId),
+//       //   });
+
+//       //   console.groupEnd();
+
+//       characterMap.filter((bookCharacter) => {
+//         // console.groupCollapsed(`Check Type - Array: bookCharacter`);
+
+//         // console.log({
+//         //   value: bookCharacter.id,
+//         //   type: typeof bookCharacter.id,
+//         //   isArray: Array.isArray(bookCharacter.id),
+//         // });
+
+//         // console.groupEnd();
+
+//         if (characterId === bookCharacter.id) {
+//           return (characterId = {
+//             id: bookCharacter.id,
+//             name: bookCharacter.name,
+//             books: bookCharacter.name,
+//           });
+//         } else {
+//           console.log("Error!");
+//         }
+//         // console.log(characterId);
+//       });
+//     }),
+//   );
+//   console.log(insertCharacters);
+//   return insertCharacters;
+// }
 
 // ------------------------------------------------------------ //
 
@@ -176,10 +396,15 @@ async function getCharacterIdAndName() {
 // getCosmereBooks();
 // getCosmereCharacters();
 // findCharacterById();
-getCharacterIdAndName();
+// getCharacterIdNameBooks();
+// getcharacterBooks();
+// getBookCharacters();
+// getBooksByIdNameCharacterIds();
 // mapIds();
 // logWorldCharactersId();
 // mapTitles();
+insertCharacterObjectsInBooksMap();
+placeContext();
 
 // getCoppermindName();
 // !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! //
