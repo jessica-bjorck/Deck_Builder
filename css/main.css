@@ -23,3 +23,8 @@ section {
   background-color: lightcoral;
   padding: 32px;
 }
+
+h2 {
+  /* test-values */
+  color: blue;
+}

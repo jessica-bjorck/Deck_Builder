@@ -10,18 +10,18 @@
     <link rel="stylesheet" href="css/form.css" />
     <link rel="stylesheet" href="css/card.css" />
     <link rel="stylesheet" href="css/footer.css" />
-    <title>Cosmere Starter Deck Builder</title>
     <script src="javascript/card.js" defer></script>
     <script src="javascript/deck.js" defer></script>
     <script src="javascript/processData.js" defer></script>
     <script src="javascript/api.js" defer></script>
     <script src="javascript/main.js" defer></script>
     <!-- <script src="documentation/tests.js" defer></script> -->
+    <title>Cosmere Starter Deck Builder</title>
   </head>
   <body>
     <header>
       <h1>Create your Cosmere Staring Deck</h1>
-      <p class="introText"></p>
+      <p class="introText">Enter the Cosmere Universe</p>
     </header>
 
     <section class="deckBuilderContainer">
@@ -30,41 +30,44 @@
       <form class="deckBuilderForm">
         <fieldset class="radioFieldset">
           <legend class="radioLegendBook">Choose a book:</legend>
-          <div class="cardContainer">
-            <h3 class="cardHeading"></h3>
-            <figure class="cardFigure">
-              <img src="" alt="" />
-              <figcaption>quote</figcaption>
-            </figure>
-            <div class="cardListContainer">
-              <ul class="worlds">
-                <li></li>
-              </ul>
-              <ul></ul>
-            </div>
-          </div>
+          <label for="book">Oathbringer</label>
+          <input type="radio" id="Oathbringer" name="book" />
+
+          <label for="book">Elantris</label>
+          <input type="radio" id="Elantris" name="book" />
+
+          <label for="book">Mistborn</label>
+          <input type="radio" id="Mistborn" name="book" />
         </fieldset>
 
         <fieldset class="radioFieldset">
           <legend class="radioLegendCharacter">Choose a character:</legend>
-          <div class="cardContainer">
-            <h3 class="cardHeading"></h3>
-            <figure class="cardFigure">
-              <img src="" alt="" />
-              <figcaption>quote</figcaption>
-            </figure>
-            <div class="cardListContainer">
-              <ul class="worlds">
-                <li></li>
-              </ul>
-              <ul></ul>
-            </div>
-          </div>
+          <label for="Kaladin">Kaladin</label>
+          <input type="radio" id="Kaladin" name="character" />
+
+          <label for="Shallan">Shallan</label>
+          <input type="radio" id="Shallan" name="character" />
         </fieldset>
 
         <fieldset class="radioFieldset">
           <legend class="radioLegendItem">Choose an item:</legend>
-          <div class="cardContainer">
+        </fieldset>
+
+        <div class="cardsContainer">
+          <div class="card">
+            <h3 class="cardHeading">Kaladin</h3>
+            <figure class="cardFigure">
+              <img src="/gasly.jpg" alt="" />
+              <figcaption>The Stormblessed</figcaption>
+            </figure>
+            <div class="cardListContainer">
+              <ul class="worlds">
+                <li>Roshar</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="card">
             <h3 class="cardHeading"></h3>
             <figure class="cardFigure">
               <img src="" alt="" />
@@ -77,7 +80,21 @@
               <ul></ul>
             </div>
           </div>
-        </fieldset>
+
+          <div class="card">
+            <h3 class="cardHeading"></h3>
+            <figure class="cardFigure">
+              <img src="" alt="" />
+              <figcaption>quote</figcaption>
+            </figure>
+            <div class="cardListContainer">
+              <ul class="worlds">
+                <li></li>
+              </ul>
+              <ul></ul>
+            </div>
+          </div>
+        </div>
       </form>
     </section>
 
@@ -87,7 +104,7 @@
 
     <!-- Card Template: mold for creating card -->
     <!-- <template class="cardTemplate"> -->
-    <div class="cardContainer">
+    <!-- <div class="cardContainer">
       <h3 class="cardHeading"></h3>
       <figure class="cardFigure">
         <img src="" alt="" />
@@ -99,14 +116,14 @@
         </ul>
         <ul></ul>
       </div>
-    </div>
+    </div> -->
     <!-- </template> -->
 
     <!-- Radio Template: fill in dynamically with JS - different categories -->
 
-    <template class="radioTemplate">
-      <label for=""></label>
-      <input type="radio" class="" name="" />
-    </template>
+    <!-- <template class="radioTemplate"> -->
+    <!-- <label for=""></label>
+      <input type="radio" class="" name="" /> -->
+    <!-- </template> -->
   </body>
 </html>
