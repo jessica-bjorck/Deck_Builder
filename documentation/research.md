@@ -1,13 +1,3 @@
-<!-- todo: check Markup -->
-
-# TODO:
-
-- research possibility to fetch data from templates/infoboxes (containing facts and details about relevant things like character, book, magic system, fabrials) and if its content (which is not stored in an object or other form that lets me fetch key-values directly) is possible to
-
-- RESEARCH STRUCTURE AND SIMILARITIES BETWEEN DIF CHARS IN TEMPLATE:CAHARACTER (when wikitext rendered/changed to html format)
-
----
-
 # Tests to compare patterns in html
 
 ## CHARACTERS
