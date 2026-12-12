@@ -18,21 +18,38 @@
     </header>
 
     <section class="deckBuilderContainer">
-      <form class="deckBuilderForm">
-        <fieldset class="bookChoices">
-          <legend>Choose a book:</legend>
-        </fieldset>
-      </form>
+      <h2>Deck Builder</h2>
+
+      <form class="deckBuilderForm"></form>
     </section>
 
     <footer></footer>
 
     <!-- Templates -->
 
-    <!-- Radio Template -->
+    <!-- Card Template: mold for creating card -->
+    <template class="cardTemplate">
+      <div class="cardContainer">
+        <h3></h3>
+      </div>
+    </template>
+
+    <!-- Radio Template: fill in dynamically with JS - different categories -->
+    <fieldset class="radioFieldset">
+      <legend class="radioLegendBook">Choose a book:</legend>
+    </fieldset>
+
+    <fieldset class="radioFieldset">
+      <legend class="radioLegendCharacter">Choose a character:</legend>
+    </fieldset>
+
+    <fieldset class="radioFieldset">
+      <legend class="radioLegendItem">Choose an item:</legend>
+    </fieldset>
+
     <template class="radioTemplate">
-      <label for="book"></label>
-      <input type="radio" id="book" />
+      <label for=""></label>
+      <input type="radio" class="" name="" />
     </template>
   </body>
 </html>
