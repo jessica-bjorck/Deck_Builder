@@ -150,3 +150,12 @@ console.table("Hello");
 console.log("After: ");
 console.table("Farewell");
 ```
+
+### categories
+
+####Kortkategori: Sökord i NASA API
+Worlds: exoplanet, terrestrial planet
+Abilities: nebula, cosmic energy, solar flare
+Items: crystal, meteorite, mineral
+Characters: constellation, star cluster
+Card backgrounds: deep space, galaxy, starfield
