@@ -4,8 +4,12 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Cosmere Starter Deck Builder</title>
-    <script src="script.js" defer></script>
-    <script src="documentation/tests.js" defer></script>
+    <script src="javascript/api.js" defer></script>
+    <script src="javascript/card.js" defer></script>
+    <script src="javascript/deck.js" defer></script>
+    <script src="javascript/main.js" defer></script>
+    <script src="javascript/processData.js" defer></script>
+    <!-- <script src="documentation/tests.js" defer></script> -->
   </head>
   <body>
     <header>
@@ -26,9 +30,9 @@
     <!-- Templates -->
 
     <!-- Radio Template -->
-    <template id="radioTemplate">
-      <label></label>
-      <input type="radio" />
+    <template class="radioTemplate">
+      <label for="book"></label>
+      <input type="radio" id="book" />
     </template>
   </body>
 </html>
