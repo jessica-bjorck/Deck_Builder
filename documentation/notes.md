@@ -2,6 +2,8 @@
 
 ## TODO
 
+### CREATE NEW MD-FILE WITH IDEAS AND TODO
+
 ### Start Up
 
 - Add catch() (handle errors)
@@ -42,6 +44,7 @@
 - combine coppermind-api with cosmeretracker-api
 - dynamic change of api-endpoint
 - create different decks you can choose from to create your starter deck with more choices available
+- save users choice in local memory? (so it doesn't disappear when reloading page)
 
 ## NOTES ON DIFFERENT CONCEPTS
 
