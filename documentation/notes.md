@@ -2,6 +2,8 @@
 
 ## TODO
 
+### CREATE NEW MD-FILE WITH IDEAS AND TODO
+
 ### Start Up
 
 - Add catch() (handle errors)
@@ -37,11 +39,14 @@
 - test map() and filter()
 - use async function with EventListener
 
-## MAYBETODO
+## MAYBETODO/WISHLIST
 
 - combine coppermind-api with cosmeretracker-api
 - dynamic change of api-endpoint
 - create different decks you can choose from to create your starter deck with more choices available
+- save users choice in local memory? (so it doesn't disappear when reloading page)
+- link js-files with export/import instead of in index.html
+- make functions dynamic and widely reusable
 
 ## NOTES ON DIFFERENT CONCEPTS
 

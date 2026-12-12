@@ -3,9 +3,63 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Document</title>
-    <script src="script.js" defer></script>
-    <script src="documentation/tests.js" defer></script>
+    <title>Cosmere Starter Deck Builder</title>
+    <script src="javascript/api.js" defer></script>
+    <script src="javascript/card.js" defer></script>
+    <script src="javascript/deck.js" defer></script>
+    <script src="javascript/main.js" defer></script>
+    <script src="javascript/processData.js" defer></script>
+    <!-- <script src="documentation/tests.js" defer></script> -->
   </head>
-  <body></body>
+  <body>
+    <header>
+      <h1>Create your Cosmere Staring Deck</h1>
+      <p class="introText"></p>
+    </header>
+
+    <section class="deckBuilderContainer">
+      <h2>Deck Builder</h2>
+
+      <form class="deckBuilderForm"></form>
+    </section>
+
+    <footer></footer>
+
+    <!-- Templates -->
+
+    <!-- Card Template: mold for creating card -->
+    <template class="cardTemplate">
+      <div class="cardContainer">
+        <h3 class="cardHeading"></h3>
+        <figure class="cardFigure">
+          <img src="" alt="" />
+          <figcaption>quote</figcaption>
+        </figure>
+        <div class="cardListContainer">
+          <ul class="worlds">
+            <li></li>
+          </ul>
+          <ul></ul>
+        </div>
+      </div>
+    </template>
+
+    <!-- Radio Template: fill in dynamically with JS - different categories -->
+    <fieldset class="radioFieldset">
+      <legend class="radioLegendBook">Choose a book:</legend>
+    </fieldset>
+
+    <fieldset class="radioFieldset">
+      <legend class="radioLegendCharacter">Choose a character:</legend>
+    </fieldset>
+
+    <fieldset class="radioFieldset">
+      <legend class="radioLegendItem">Choose an item:</legend>
+    </fieldset>
+
+    <template class="radioTemplate">
+      <label for=""></label>
+      <input type="radio" class="" name="" />
+    </template>
+  </body>
 </html>
