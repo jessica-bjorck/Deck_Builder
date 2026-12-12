@@ -1,7 +1,25 @@
 body {
   display: flex;
+  flex-direction: column;
+  justify-content: center;
   align-items: center;
   width: 100%;
+  height: auto;
+
+  /* test-values */
   background-color: rgb(240, 223, 254);
   font-family: monospace;
+}
+
+section {
+  width: 90vw;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+  /* test-values */
+  background-color: lightcoral;
+  padding: 32px;
 }
