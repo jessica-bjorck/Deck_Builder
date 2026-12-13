@@ -100,5 +100,5 @@ insertCardImg("star cluster", ".one", 2);
 // few interesting
 // getNasaImageBySearchWord("sun surface");
 
-// a few interesting img for worlds
+// a few interesting
 // getNasaImageBySearchWord("exoplanet surface");
