@@ -1,13 +1,17 @@
+// API //
+
+// ------------------------------------------------------------ //
+
 // coppermind //
-const apiUrl = "https://www.cosmeretracker.com/api";
-let search = "";
-let pageId = "";
+
+// let search = "";
+// let pageId = "";
 // const coppermindSearchComponent = `https://coppermind.net/w/api.php?action=query&list=search&srsearch=//${encodeURIComponent(search)}&format=json&origin=*`;
 // const coppermindPageId = `https://coppermind.net/w/api.php?action=query&prop=extracts&explaintext=1&exintro=1&pageids=${encodeURIComponent(pageid)}&formatversion=2&format=json&origin=*`;
 
 // ------------------------------------------------------------ //
 
-// cosmeretracker //
+// cosmere tracker //
 // include=relations -> include nested references to each other --->worlds<--->books<--->characters<---
 const cosmereTrackerCharacters =
   "https://www.cosmeretracker.com/api/characters?pageSize=30&sort=name&include=relations";
@@ -18,23 +22,101 @@ const cosmereTrackerBooks =
 
 // ------------------------------------------------------------ //
 
-// NASA api //
-// Base-api
+// nasa  //
+// base-api
 const nasaApi = "https://images-api.nasa.gov";
 
-// Search for image
-// const nasaImageApi = `https://images-api.nasa.gov/search?q=//${encodeURIComponent(search)}&media_type=image&page_size=10`;
-
-// ------------------------------------------------------------ //
+// ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ //
 
 // FUNCTIONS FETCH API //
 
-// NASA //
+// ------------------------------------------------------------ //
+
+// cosmere tracker //
+
+//fetch caracters-array
+async function getCharacters() {
+  const response = await fetch(cosmereTrackerCharacters);
+  let characters = await response.json();
+
+  characters = characters.results;
+
+  return characters;
+}
+
+// fetch books-array
+async function getBooks() {
+  const response = await fetch(cosmereTrackerBooks);
+  let books = await response.json();
+
+  books = books.results;
+
+  console.groupCollapsed(`Check Type - Array: "books"`);
+
+  console.log({
+    value: books,
+    type: typeof books,
+    isArray: Array.isArray(books),
+  });
+
+  console.groupEnd();
+
+  return books;
+}
+
+async function renderRadioGroups() {
+  const books = await getBooks();
+
+  createRadioTemplate(
+    books,
+    document.querySelector(".radioBooks"),
+    "book",
+    "radioButtonBook",
+    "title",
+  );
+}
+
+renderRadioGroups();
+
+function createRadioTemplate(
+  categoryArray,
+  fieldsetContainer,
+  nameAttribute,
+  categoryClass,
+  categorySpecProp,
+) {
+  const radioTemplate = document.querySelector(".radioTemplate");
+  categoryArray.forEach((category) => {
+    // clone radio-button template
+    const cloneRadioTemplate = radioTemplate.content.cloneNode(true);
+
+    cloneRadioTemplate.querySelector("label").textContent =
+      category[categorySpecProp];
+
+    // insert attribute-values
+    cloneRadioTemplate.querySelector("label").htmlFor =
+      category[categorySpecProp];
+    cloneRadioTemplate.querySelector("input").id = category[categorySpecProp];
+
+    cloneRadioTemplate.querySelector("input").name = nameAttribute;
+    cloneRadioTemplate.querySelector("input").className = categoryClass;
+    cloneRadioTemplate.querySelector("input").value = category.id;
+    // append button to the fieldsetContainer (that will be passed in as an argument)
+    fieldsetContainer.appendChild(cloneRadioTemplate);
+  });
+}
+
+// ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ //
+
+// nasa //
+
 // get random index for items(images)-array
 function getRandomImgIndex(num) {
   const randomIndex = Math.floor(Math.random() * num + 1);
   return randomIndex;
 }
+
+// ------------------------------------------------------------ //
 
 // function to fetch image based on search word
 async function getNasaImagesBySearchWord(searchWord) {
@@ -46,6 +128,8 @@ async function getNasaImagesBySearchWord(searchWord) {
   return nasaImages;
 }
 
+// ------------------------------------------------------------ //
+
 // pass nasaImages as argument to extract different instances/constellations/ways to get image/es
 function getImageSetup(nasaImages, index) {
   const cardImages = nasaImages.collection.items[index].links[0].href;
@@ -56,6 +140,8 @@ function getImageSetup(nasaImages, index) {
   console.log(nasaImages.collection.items[index]);
   return cardImages;
 }
+
+// ------------------------------------------------------------ //
 
 // render cardImg in card-template
 async function insertCardImg(searchWord, imageclass, index = null) {
@@ -74,31 +160,29 @@ async function insertCardImg(searchWord, imageclass, index = null) {
   figureImage.setAttribute("src", cardImg);
 }
 
-// background
-//https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e002049/GSFC_20171208_Archive_e002049~large.jpg
-// https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e001549/GSFC_20171208_Archive_e001549~orig.jpg
+// ------------------------------------------------------------ //
 
+// call function for different card-categories
 insertCardImg("star cluster", ".one", 2);
-// insertCardImg("planet horizon", ".two");
-// insertCardImg("supernova Remnant", ".three");
+insertCardImg("planet horizon", ".two");
+insertCardImg("supernova Remnant", ".three");
 
-// getNasaImageBySearchWord("star cluster");
-// getNasaImageBySearchWord("sun flare");
-// getNasaImageBySearchWord("saturn");
-// getNasaImageBySearchWord("nebula");
+// ------------------------------------------------------------ //
 
-// getNasaImageBySearchWord("starburst galaxy");
-//!!
-// getNasaImageBySearchWord("sun sdo");
-// getNasaImageBySearchWord("planetary nebula");
-// getNasaImageBySearchWord("supernova remnant");
-// getNasaImage("pillars of creation");
+// Insert Background image
+async function setBackgroundImg() {
+  const starClusterApi =
+    "https://images-api.nasa.gov/search?q=star+cluster&media_type=image&page_size=14";
 
-// abilities/powers
-// getNasaImageBySearchWord("dark matter");
+  const response = await fetch(starClusterApi);
+  const starClusterImages = await response.json();
 
-// few interesting
-// getNasaImageBySearchWord("sun surface");
+  const backgroundImg = starClusterImages.collection.items[12].links[3].href;
 
-// a few interesting
-// getNasaImageBySearchWord("exoplanet surface");
+  const body = document.querySelector("body");
+  body.style.backgroundImage = `url(${backgroundImg})`;
+}
+
+setBackgroundImg();
+
+// ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ //

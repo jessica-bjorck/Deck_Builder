@@ -100,6 +100,10 @@ https://coppermind.net/w/api.php?action=parse&page=Mistborn%20era%201&prop=text&
 
 https://images-api.nasa.gov
 
+### Search for image
+
+> const nasaImageApi = `https://images-api.nasa.gov/search?q=//${encodeURIComponent(search)}&media_type=image&page_size=10`;
+
 ### Test function-call to Nasa-api by sewrch-word
 
 > getNasaImageBySearchWord("star cluster");

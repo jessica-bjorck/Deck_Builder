@@ -21,7 +21,8 @@ section {
   align-items: center;
 
   /* test-values */
-  background-color: rgb(233, 110, 110);
+  /* background-color: rgb(233, 110, 110); */
+  background-color: rgb(139, 139, 247);
   padding: 32px;
 }
 
