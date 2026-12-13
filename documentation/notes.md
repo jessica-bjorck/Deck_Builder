@@ -1,47 +1,4 @@
-# Ideas
-
-## TODO
-
-### Start Up
-
-- Add catch() (handle errors)
-
-- Markup- check syntax
-
-- Start with research-phase to know how and what data there is to use, before I make more intricate decisions concerning structure, functions, categories to use.
-
-- research possibility to fetch data from templates/infoboxes (containing facts and details about relevant things like character, book, magic system, fabrials) and if its content (which is not stored in an object or other form that lets me fetch key-values directly) is possible to
-
-- RESEARCH STRUCTURE AND SIMILARITIES BETWEEN DIF CHARS IN TEMPLATE:CAHARACTER (when wikitext rendered/changed to html format)
-
-### Coppermind api
-
-- test if I can filter wich characters to choose from based on chosen book fetching data från text inside infobox "Book"
-- Make test if I can pinpoint certain info using JavaScript:
-  - <tr class="kv">: a reacurring class in my research
-  - relevant info often wrapped in a anchor-element:
-    - <th><a>Category</a> (for example: Homeworld)
-    - <td><a>Info</a> (for example: Roshar)
-
-### Cosmere tracker api
-
-- Try how to make connections between the three different endpoints:
-  - Characters
-  - Books
-  - Worlds
-- Test: if I can, by letting the user pick a world or a book, connect and filter which characters you can choose (Books has a subcategory Characters, so if you choose World – maybe link them through Books-api??)
-- test map()/filter() to connect/filter the characters based on book
-- make my own data (to have as foundation if there is no time to implement coppermind-api)
-- create deck by choosing character based on book or world, then get a custom deck/or randomized deck (basics -> then I can add more choices and more dynamic/interesting features if there is time within this project)
-- create my own illustrations for the cards (placeholder-pictures) as plan b, or combine with images from coppermind
-- test map() and filter()
-- use async function with EventListener
-
-## MAYBETODO
-
-- combine coppermind-api with cosmeretracker-api
-- dynamic change of api-endpoint
-- create different decks you can choose from to create your starter deck with more choices available
+# NOTES
 
 ## NOTES ON DIFFERENT CONCEPTS
 
@@ -193,3 +150,12 @@ console.table("Hello");
 console.log("After: ");
 console.table("Farewell");
 ```
+
+### categories
+
+####Kortkategori: Sökord i NASA API
+Worlds: exoplanet
+Abilities: nebula, solar flare
+Items: crystal, mineral
+Characters: constellation, star cluster
+Card backgrounds: galaxy, starfield
