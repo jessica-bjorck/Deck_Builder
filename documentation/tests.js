@@ -211,9 +211,11 @@ async function getBookCharacters() {
       return characterIds;
     }),
   );
-  //   console.log(bookCharacters);
+    console.log(bookCharacters);
   return bookCharacters;
 }
+
+getBookCharacters();
 
 // ------------------------------------------------------------ //
 
@@ -233,7 +235,7 @@ async function getBooksByIdNameCharacterIds() {
 // TODO: DEBUG WHY SOME OF VALUES RETURNS UNDEFINED, FIND AN OUTER STRUCTURE TO PLACE THE CONNECTED ARRAYS
 
 // combine map() and filter()
-async function insertCharacterObjectsInBooksMap(n) {
+async function insertCharacterObjectsInBooksMap() {
   const booksMap = await getBooksByIdNameCharacterIds();
   const characterMap = await getCharacterIdNameBooks();
 
@@ -250,33 +252,14 @@ async function insertCharacterObjectsInBooksMap(n) {
   return insertBookCharacters;
 }
 
+
 async function placeContext(n) {
   const insertArray = await insertCharacterObjectsInBooksMap();
   const booksMap = await getBooksByIdNameCharacterIds();
 
-  console.groupCollapsed(`Check Type - Array: insertArray`);
 
-  console.log({
-    value: insertArray,
-    type: typeof insertArray,
-    isArray: Array.isArray(insertArray),
-  });
-
-  console.log(insertArray[7]);
-
-  console.groupEnd();
-
-  console.groupCollapsed(`Check Type - Array: booksMap`);
-
-
-//    TODO: Continue here!
-  console.log({
-    value: booksMap[7],
-    type: typeof booksMap,
-    isArray: Array.isArray(booksMap),
-  });
   let newBooks = "";
-  console.groupEnd();
+
   if (n === n) {
     console.log(newBooks);
     return (newBooks.map((n) => {

@@ -39,6 +39,7 @@ async function getCharacters() {
   const response = await fetch(cosmereTrackerCharacters);
   let characters = await response.json();
 
+  // specify with .results -> send it as an array
   characters = characters.results;
 
   return characters;
@@ -51,28 +52,28 @@ async function getBooks() {
 
   books = books.results;
 
-  console.groupCollapsed(`Check Type - Array: "books"`);
-
-  console.log({
-    value: books,
-    type: typeof books,
-    isArray: Array.isArray(books),
-  });
-
-  console.groupEnd();
-
   return books;
 }
 
 async function renderRadioGroups() {
   const books = await getBooks();
+  const characters = await getCharacters();
 
+  // send books-array into function - create radio-template
   createRadioTemplate(
     books,
     document.querySelector(".radioBooks"),
     "book",
     "radioButtonBook",
     "title",
+  );
+  //  -||- characters-array
+  createRadioTemplate(
+    characters,
+    document.querySelector(".radioCharacters"),
+    "character",
+    "radioButtonCharacter",
+    "name",
   );
 }
 
@@ -90,6 +91,7 @@ function createRadioTemplate(
     // clone radio-button template
     const cloneRadioTemplate = radioTemplate.content.cloneNode(true);
 
+    // Insert title/name-property of the categoryArray (=> use [] instead of dot-notation)
     cloneRadioTemplate.querySelector("label").textContent =
       category[categorySpecProp];
 
@@ -101,10 +103,64 @@ function createRadioTemplate(
     cloneRadioTemplate.querySelector("input").name = nameAttribute;
     cloneRadioTemplate.querySelector("input").className = categoryClass;
     cloneRadioTemplate.querySelector("input").value = category.id;
+
     // append button to the fieldsetContainer (that will be passed in as an argument)
     fieldsetContainer.appendChild(cloneRadioTemplate);
   });
 }
+
+// ------------------------------------------------------------ //
+
+// function to create cards
+// function createCardTemplate(categoryCardsArray, imgSrc) {
+//   const cardTemplate = document.querySelector(".radioTemplate");
+
+//   categoryArray.forEach((category) => {
+//     const cloneRadioTemplate = cardTemplate.content.cloneNode(true);
+
+//     // Insert title/name-property of the categoryArray (=> use [] instead of dot-notation)
+//     cloneRadioTemplate.querySelector("label").textContent =
+//       category[categorySpecProp];
+
+//     // insert attribute-values
+//     cloneRadioTemplate.querySelector("label").htmlFor =
+//       category[categorySpecProp];
+//   });
+// }
+
+// ------------------------------------------------------------ //
+
+// filter characters by choice of book
+async function filterCharactersByBooks(bookChoiceId) {
+  const response = await fetch(cosmereTrackerBooks);
+  let booksArray = await response.json();
+
+  const respons = await fetch(cosmereTrackerCharacters);
+  let charactersArray = await respons.json();
+
+  //   make into results-arrays
+  booksArray = booksArray.results;
+  charactersArray = charactersArray.results;
+
+  // find book matching the selected book (by id)
+  const selectedBook = booksArray.find((book) => book.id === bookChoiceId);
+
+  // get the selected books Characters-array
+  let charactersFullString = selectedBook.characters;
+  console.log(charactersFullString);
+
+  //   create a mapped array where slice => removes "/api/characters/" from value of character-id in books-array
+  const characterIds = charactersFullString.map((characterId) => {
+    return characterId.slice(16);
+  });
+
+  const filteredCharacters = charactersArray.filter((character) =>
+    characterIds.includes(character.id),
+  );
+
+  console.log(filteredCharacters);
+}
+// filterCharactersByBooks();
 
 // ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ //
 
@@ -133,11 +189,11 @@ async function getNasaImagesBySearchWord(searchWord) {
 // pass nasaImages as argument to extract different instances/constellations/ways to get image/es
 function getImageSetup(nasaImages, index) {
   const cardImages = nasaImages.collection.items[index].links[0].href;
-  console.log(nasaImages.collection.items);
-  console.log(nasaImages.collection.items.length);
-  console.log(index);
-  console.log(typeof index);
-  console.log(nasaImages.collection.items[index]);
+  //   console.log(nasaImages.collection.items);
+  //   console.log(nasaImages.collection.items.length);
+  //   console.log(index);
+  //   console.log(typeof index);
+  //   console.log(nasaImages.collection.items[index]);
   return cardImages;
 }
 
@@ -163,9 +219,9 @@ async function insertCardImg(searchWord, imageclass, index = null) {
 // ------------------------------------------------------------ //
 
 // call function for different card-categories
-insertCardImg("star cluster", ".one", 2);
-insertCardImg("planet horizon", ".two");
-insertCardImg("supernova Remnant", ".three");
+// insertCardImg("star cluster", ".one", 2);
+// insertCardImg("planet horizon", ".two");
+// insertCardImg("supernova Remnant", ".three");
 
 // ------------------------------------------------------------ //
 
@@ -186,3 +242,5 @@ async function setBackgroundImg() {
 setBackgroundImg();
 
 // ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ //
+
+// FUNCTION CALLS //
