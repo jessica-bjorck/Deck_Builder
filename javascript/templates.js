@@ -1,56 +1,68 @@
 // render template-card
 
-async function renderCard() {
-  const books = await getBooks();
-  const characters = await getCharacters();
+// First: make the first steps in form, then come back here
 
-  // send books-array into function - create radio-template
-  createRadioTemplate(
-    books,
-    document.querySelector(".radioBooks"),
-    "book",
-    "radioButtonBook",
-    "title",
-  );
-  //  -||- characters-array
-  createRadioTemplate(
-    characters,
-    document.querySelector(".radioCharacters"),
-    "character",
-    "radioButtonCharacter",
-    "name",
-  );
-}
+// async function renderCard() {
+//   const charactersCardArray = await getCharacters();
+//   const worldsCardArray = await getWorlds();
 
-renderRadioGroups();
+//   // create card-template
+//   createCardTemplate(
+//     charactersCardArray,
 
-function createRadioTemplate(
-  cardCategoryArray,
-  cardFigure,
-  srcAttribute,
-  altAttribute,
-  cardClass,
-  categorySpecProp,
-) {
-  const cardTemplate = document.querySelector(".cardTemplate");
-  cardCategoryArray.forEach((category) => {
-    // clone card-template
-    const cloneCardTemplate = cardTemplate.content.cloneNode(true);
+//     "radioButtonBook",
+//     "title",
+//   );
 
-    // Insert title/name-property of the categoryArray (=> use [] instead of dot-notation)
-    cloneCardTemplate.querySelector("label").textContent =
-      category[categorySpecProp];
+//   createCardTemplate(
+//     worldsCardArray,
+//     "character",
+//     "radioButtonCharacter",
+//     "name",
+//   );
+// }
 
-    // insert attribute-values
-    cloneRadioTemplate.querySelector("label").htmlFor =
-      category[categorySpecProp];
-    cloneRadioTemplate.querySelector("input").id = category[categorySpecProp];
+// renderCard();
 
-    cloneRadioTemplate.querySelector("input").name = nameAttribute;
-    cloneRadioTemplate.querySelector("input").className = categoryClass;
-    cloneRadioTemplate.querySelector("input").value = category.id;
+// function createRadioTemplate(
+//   cardCategoryArray,
+//   srcAttribute,
+//   altAttribute,
+//   cardImgClass,
+//   categorySpecClassName,
+// ) {
+//   const cardTemplate = document.querySelector(".cardTemplate");
+//   cardCategoryArray.forEach((category) => {
+//     // clone card-template
+//     const cloneCardTemplate = cardTemplate.content.cloneNode(true);
+//     cloneCardTemplate.querySelector("label").textContent =
+//       category[cardSpecProp];
+//     // create figureClass (category-based)
+//     const figureClassCard = (cloneCardTemplate.querySelector(
+//       "figure",
+//     ).className = `${category[categorySpecClassName]}`);
 
-    // append button to the fieldsetContainer (that will be passed in as an argument)
-    fieldsetContainer.appendChild(cloneRadioTemplate);
-  });
-}
+//     console.groupCollapsed(`Check Type - Array: "figureClassCard"`);
+
+//     console.log({
+//       value: figureClassCard,
+//       type: typeof figureClassCard,
+//       isArray: Array.isArray(figureClassCard),
+//     });
+
+//     console.groupEnd();
+
+//     // insert img attribute-values
+//     cloneCardTemplate.querySelector("img").className = cardImgClass;
+//     cloneCardTemplate.querySelector("img").src = srcAttribute;
+//     cloneCardTemplate.querySelector("img").alt = altAttribute;
+
+//     // append button to the fieldsetContainer (that will be passed in as an argument)
+//     figureContainer.appendChild(cloneRadioTemplate);
+//   });
+// }
+
+// // FUNCTION CALLS //
+
+// getCharacters();
+// getWorlds();

@@ -121,25 +121,6 @@ function createRadioTemplate(
 
 // ------------------------------------------------------------ //
 
-// function to create cards
-// function createCardTemplate(categoryCardsArray, imgSrc) {
-//   const cardTemplate = document.querySelector(".radioTemplate");
-
-//   categoryArray.forEach((category) => {
-//     const cloneRadioTemplate = cardTemplate.content.cloneNode(true);
-
-//     // Insert title/name-property of the categoryArray (=> use [] instead of dot-notation)
-//     cloneRadioTemplate.querySelector("label").textContent =
-//       category[categorySpecProp];
-
-//     // insert attribute-values
-//     cloneRadioTemplate.querySelector("label").htmlFor =
-//       category[categorySpecProp];
-//   });
-// }
-
-// ------------------------------------------------------------ //
-
 // filter characters by choice of book
 async function filterCharactersByBooks(bookChoiceId) {
   const response = await fetch(cosmereTrackerBooks);
