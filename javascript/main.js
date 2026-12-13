@@ -33,3 +33,19 @@ function createRadioTemplate(categoryArray, fieldsetContainer) {
     fieldsetContainer.appendChild(cloneRadioTemplate);
   });
 }
+
+// Insert Background image
+async function setBackgroundImg() {
+  const starClusterApi =
+    "https://images-api.nasa.gov/search?q=star+cluster&media_type=image&page_size=14";
+
+  const response = await fetch(starClusterApi);
+  const starClusterImages = await response.json();
+
+  const backgroundImg = starClusterImages.collection.items[12].links[3].href;
+
+  const body = document.querySelector("body");
+  body.style.backgroundImage = `url(${backgroundImg})`;
+}
+
+setBackgroundImg();

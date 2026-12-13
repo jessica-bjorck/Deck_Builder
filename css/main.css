@@ -9,6 +9,7 @@ body {
   /* test-values */
   background-color: rgb(240, 223, 254);
   font-family: monospace;
+  background-position: center;
 }
 
 section {

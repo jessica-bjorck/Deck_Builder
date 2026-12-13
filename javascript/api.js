@@ -30,55 +30,75 @@ const nasaApi = "https://images-api.nasa.gov";
 // FUNCTIONS FETCH API //
 
 // NASA //
+// get random index for items(images)-array
+function getRandomImgIndex(num) {
+  const randomIndex = Math.floor(Math.random() * num + 1);
+  return randomIndex;
+}
+
 // function to fetch image based on search word
-async function getNasaImage(searchWord) {
+async function getNasaImagesBySearchWord(searchWord) {
   const nasaImageApi = `https://images-api.nasa.gov/search?q=${encodeURIComponent(searchWord)}&center=GSFC&media_type=image&page_size=10`;
 
   const response = await fetch(nasaImageApi);
-  const nasaImg = await response.json();
+  const nasaImages = await response.json();
 
-  //   get length of array minus 1 to be able to start att index 1
-  //  use array.length to cover cases where length < 10 (the query-limit)
-  const num = nasaImg.collection.items.length - 1;
-  //   get random image between index 1 and the length of the array
-  const cardImg =
-    nasaImg.collection.items[Math.floor(Math.random() * num + 1)].links[0].href;
+  return nasaImages;
+}
 
-  return cardImg;
+// pass nasaImages as argument to extract different instances/constellations/ways to get image/es
+function getImageSetup(nasaImages, index) {
+  const cardImages = nasaImages.collection.items[index].links[0].href;
+  console.log(nasaImages.collection.items);
+  console.log(nasaImages.collection.items.length);
+  console.log(index);
+  console.log(typeof index);
+  console.log(nasaImages.collection.items[index]);
+  return cardImages;
 }
 
 // render cardImg in card-template
-async function insertCardImg(searchWord, imageclass) {
-  const cardImg = await getNasaImage(searchWord);
+async function insertCardImg(searchWord, imageclass, index = null) {
+  const nasaImages = await getNasaImagesBySearchWord(searchWord);
+
+  if (index === null) {
+    const numberOfImages = nasaImages.collection.items.length - 1;
+    const randomIndex = getRandomImgIndex(numberOfImages);
+    index = randomIndex;
+  }
+
+  const cardImg = getImageSetup(nasaImages, index);
 
   const figureImage = document.querySelector(imageclass);
 
   figureImage.setAttribute("src", cardImg);
-
-  return;
 }
 
-insertCardImg("pillars of creation", ".one");
-insertCardImg("planet horizon", ".two");
-insertCardImg("supernova Remnant", ".three");
+// background
+//https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e002049/GSFC_20171208_Archive_e002049~large.jpg
+// https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e001549/GSFC_20171208_Archive_e001549~orig.jpg
 
-// getNasaImageApi("star cluster");
-// getNasaImageApi("sun flare");
-// getNasaImageApi("saturn");
-// getNasaImageApi("nebula");
+insertCardImg("star cluster", ".one", 2);
+// insertCardImg("planet horizon", ".two");
+// insertCardImg("supernova Remnant", ".three");
 
-// getNasaImageApi("starburst galaxy");
+// getNasaImageBySearchWord("star cluster");
+// getNasaImageBySearchWord("sun flare");
+// getNasaImageBySearchWord("saturn");
+// getNasaImageBySearchWord("nebula");
+
+// getNasaImageBySearchWord("starburst galaxy");
 //!!
-// getNasaImageApi("sun sdo");
-// getNasaImageApi("planetary nebula");
-// getNasaImageApi("supernova remnant");
+// getNasaImageBySearchWord("sun sdo");
+// getNasaImageBySearchWord("planetary nebula");
+// getNasaImageBySearchWord("supernova remnant");
 // getNasaImage("pillars of creation");
 
 // abilities/powers
-// getNasaImageApi("dark matter");
+// getNasaImageBySearchWord("dark matter");
 
 // few interesting
-// getNasaImageApi("sun surface");
+// getNasaImageBySearchWord("sun surface");
 
 // a few interesting img for worlds
-// getNasaImageApi("exoplanet surface");
+// getNasaImageBySearchWord("exoplanet surface");
