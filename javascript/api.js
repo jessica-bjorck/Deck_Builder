@@ -48,26 +48,19 @@ async function getNasaImage(searchWord) {
 }
 
 // render cardImg in card-template
-async function insertCardImg() {
-  const cardImg = await getNasaImage("Pillars of creation");
+async function insertCardImg(searchWord, imageclass) {
+  const cardImg = await getNasaImage(searchWord);
 
-  const figureImage = document.querySelector(".cardFigure img");
+  const figureImage = document.querySelector(imageclass);
 
   figureImage.setAttribute("src", cardImg);
-  console.groupCollapsed(`Check Type - Array: "insertCardImg"`);
-
-  console.log({
-    value: cardImg,
-    type: typeof insertCardImg,
-    isArray: Array.isArray(insertCardImg),
-  });
-
-  console.groupEnd();
 
   return;
 }
 
-insertCardImg();
+insertCardImg("pillars of creation", ".one");
+insertCardImg("planet horizon", ".two");
+insertCardImg("supernova Remnant", ".three");
 
 // getNasaImageApi("star cluster");
 // getNasaImageApi("sun flare");
