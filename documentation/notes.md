@@ -1,33 +1,4 @@
-# Ideas
-
-## TODO
-
-### Coppermind api
-
-- test if I can filter wich characters to choose from based on chosen book fetching data från text inside infobox "Book"
-- Make test if I can pinpoint certain info using JavaScript:
-  - <tr class="kv">: a reacurring class in my research
-  - relevant info often wrapped in a anchor-element:
-    - <th><a>Category</a> (for example: Homeworld)
-    - <td><a>Info</a> (for example: Roshar)
-
-### Cosmere tracker api
-
-- Try how to make connections between the three different endpoints:
-  - Characters
-  - Books
-  - Worlds
-- Test: if I can, by letting the user pick a world or a book, connect and filter which characters you can choose (Books has a subcategory Characters, so if you choose World – maybe link them through Books-api??)
-- test map()/filter() to connect/filter the characters based on book
-- make my own data (to have as foundation if there is no time to implement coppermind-api)
-- create deck by choosing character based on book or world, then get a custom deck/or randomized deck (basics -> then I can add more choices and more dynamic/interesting features if there is time within this project)
-- create my own illustrations for the cards (placeholder-pictures) as plan b, or combine with images from coppermind
-
-## MAYBETODO
-
-- combine coppermind-api with cosmeretracker-api
-- dynamic change of api-endpoint
-- create different decks you can choose from to create your starter deck with more choices available
+# NOTES
 
 ## NOTES ON DIFFERENT CONCEPTS
 
@@ -148,6 +119,10 @@ container.append(heading, text);
 - separate logic from fetch: function (that is not async) to filter results from fetch
 - with nested arrays: map() and replace id:s in nested array with the objects they references
 
+### Return
+
+- Remember to ask myself what value I return, and how it corresponds to the structural level of the function
+
 ### Snippets (for easier overview while testing)
 
 JAVASCRIPT
@@ -175,3 +150,12 @@ console.table("Hello");
 console.log("After: ");
 console.table("Farewell");
 ```
+
+### categories
+
+####Kortkategori: Sökord i NASA API
+Worlds: exoplanet
+Abilities: nebula, solar flare
+Items: crystal, mineral
+Characters: constellation, star cluster
+Card backgrounds: galaxy, starfield

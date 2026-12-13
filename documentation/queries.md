@@ -42,7 +42,7 @@ https://coppermind.net/w/api.php?action=query&list=embeddedin&eititle=Template:C
 
 https://coppermind.net/w/api.php?action=query&list=embeddedin&eititle=Template:Item&eilimit=50&format=json&formatversion=2
 
-### ex på item: gemheart, med iställning få wikitext
+### ex på item: gemheart, med iställning på wikitext
 
 https://coppermind.net/w/api.php?action=parse&page=gemheart&prop=wikitext&contentmodel=wikitext&format=json&formatversion=2
 
