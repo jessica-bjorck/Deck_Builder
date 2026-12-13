@@ -4,7 +4,7 @@ body {
   justify-content: center;
   align-items: center;
   width: 100%;
-  height: auto;
+  height: 100%;
 
   /* test-values */
   background-color: rgb(240, 223, 254);

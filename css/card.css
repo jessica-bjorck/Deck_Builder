@@ -1,4 +1,6 @@
 .cardsContainer {
+  width: 100%;
+  height: 100%;
   display: flex;
   flex-direction: row;
   gap: 16px;
@@ -8,16 +10,29 @@
 }
 
 .card {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
   /* test values */
   border-radius: 5px;
   background-color: whitesmoke;
-  width: 143px;
-  height: 200px;
+  width: 243px;
+  height: 340px;
 }
 
 .cardFigure {
+  padding: 16px;
+  margin: 0;
+  width: 100%;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
+  height: 180px;
+}
+
+.cardFigure img {
+  object-fit: fill;
+  height: 100%;
 }
