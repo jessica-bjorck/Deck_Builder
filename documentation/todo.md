@@ -45,3 +45,7 @@
 - save users choice in local memory? (so it doesn't disappear when reloading page)
 - link js-files with export/import instead of in index.html
 - make functions dynamic and widely reusable
+- fetch book covers:
+  > https://openlibrary.org/search.json?author=Brandon+Sanderson
+  > https://covers.openlibrary.org/b/id/{cover_i}-L.jpg
+- Add error-handling in fetch nasa images - function(s)

@@ -12,8 +12,8 @@
     <link rel="stylesheet" href="css/footer.css" />
     <script src="javascript/card.js" defer></script>
     <script src="javascript/deck.js" defer></script>
-    <script src="javascript/processData.js" defer></script>
     <script src="javascript/api.js" defer></script>
+    <script src="javascript/templates.js" defer></script>
     <script src="javascript/main.js" defer></script>
     <!-- <script src="documentation/tests.js" defer></script> -->
     <title>Cosmere Starter Deck Builder</title>
@@ -28,32 +28,19 @@
       <h2>Deck Builder</h2>
 
       <form class="deckBuilderForm">
-        <fieldset class="radioFieldset">
+        <fieldset class="radioBooks">
           <legend class="radioLegendBook">Choose a book:</legend>
-          <label for="book">Oathbringer</label>
-          <input type="radio" id="Oathbringer" name="book" />
-
-          <label for="book">Elantris</label>
-          <input type="radio" id="Elantris" name="book" />
-
-          <label for="book">Mistborn</label>
-          <input type="radio" id="Mistborn" name="book" />
         </fieldset>
 
-        <fieldset class="radioFieldset">
+        <fieldset class="radioCharacters">
           <legend class="radioLegendCharacter">Choose a character:</legend>
-          <label for="Kaladin">Kaladin</label>
-          <input type="radio" id="Kaladin" name="character" />
-
-          <label for="Shallan">Shallan</label>
-          <input type="radio" id="Shallan" name="character" />
         </fieldset>
 
-        <fieldset class="radioFieldset">
+        <fieldset class="radioItems">
           <legend class="radioLegendItem">Choose an item:</legend>
         </fieldset>
 
-        <div class="cardsContainer">
+        <!-- <div class="cardsContainer">
           <div class="card">
             <h3 class="cardHeading">Kaladin</h3>
             <figure class="cardFigure">
@@ -94,36 +81,34 @@
               <ul></ul>
             </div>
           </div>
-        </div>
+        </div> -->
       </form>
     </section>
 
     <footer></footer>
 
-    <!-- Templates -->
+    <!-- Templates  -->
 
     <!-- Card Template: mold for creating card -->
-    <!-- <template class="cardTemplate"> -->
-    <!-- <div class="cardContainer">
-      <h3 class="cardHeading"></h3>
-      <figure class="cardFigure">
-        <img src="" alt="" />
-        <figcaption>quote</figcaption>
-      </figure>
-      <div class="cardListContainer">
-        <ul class="worlds">
-          <li></li>
-        </ul>
-        <ul></ul>
+    <template class="cardTemplate">
+      <div class="cardContainer">
+        <h3 class="cardHeading"></h3>
+        <figure class="cardFigure">
+          <img class="" src="" alt="" />
+          <figcaption></figcaption>
+        </figure>
+        <div class="cardListContainer">
+          <ul class="cardListClass">
+            <li></li>
+          </ul>
+        </div>
       </div>
-    </div> -->
-    <!-- </template> -->
+    </template>
 
     <!-- Radio Template: fill in dynamically with JS - different categories -->
-
-    <!-- <template class="radioTemplate"> -->
-    <!-- <label for=""></label>
-      <input type="radio" class="" name="" /> -->
-    <!-- </template> -->
+    <template class="radioTemplate">
+      <label for=""></label>
+      <input type="radio" class="" name="" />
+    </template>
   </body>
 </html>
