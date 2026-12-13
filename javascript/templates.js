@@ -25,19 +25,20 @@ async function renderCard() {
 renderRadioGroups();
 
 function createRadioTemplate(
-  categoryArray,
-  fieldsetContainer,
+  cardCategoryArray,
+  cardFigure,
   srcAttribute,
+  altAttribute,
   cardClass,
   categorySpecProp,
 ) {
-  const radioTemplate = document.querySelector(".radioTemplate");
-  categoryArray.forEach((category) => {
-    // clone radio-button template
-    const cloneRadioTemplate = radioTemplate.content.cloneNode(true);
+  const cardTemplate = document.querySelector(".cardTemplate");
+  cardCategoryArray.forEach((category) => {
+    // clone card-template
+    const cloneCardTemplate = cardTemplate.content.cloneNode(true);
 
     // Insert title/name-property of the categoryArray (=> use [] instead of dot-notation)
-    cloneRadioTemplate.querySelector("label").textContent =
+    cloneCardTemplate.querySelector("label").textContent =
       category[categorySpecProp];
 
     // insert attribute-values
