@@ -55,6 +55,16 @@ async function getBooks() {
   return books;
 }
 
+// fetch worlds-array
+async function getWorlds() {
+  const response = await fetch(cosmereTrackerWorlds);
+  let worlds = await response.json();
+
+  worlds = worlds.results;
+
+  return worlds;
+}
+
 async function renderRadioGroups() {
   const books = await getBooks();
   const characters = await getCharacters();
@@ -108,25 +118,6 @@ function createRadioTemplate(
     fieldsetContainer.appendChild(cloneRadioTemplate);
   });
 }
-
-// ------------------------------------------------------------ //
-
-// function to create cards
-// function createCardTemplate(categoryCardsArray, imgSrc) {
-//   const cardTemplate = document.querySelector(".radioTemplate");
-
-//   categoryArray.forEach((category) => {
-//     const cloneRadioTemplate = cardTemplate.content.cloneNode(true);
-
-//     // Insert title/name-property of the categoryArray (=> use [] instead of dot-notation)
-//     cloneRadioTemplate.querySelector("label").textContent =
-//       category[categorySpecProp];
-
-//     // insert attribute-values
-//     cloneRadioTemplate.querySelector("label").htmlFor =
-//       category[categorySpecProp];
-//   });
-// }
 
 // ------------------------------------------------------------ //
 
