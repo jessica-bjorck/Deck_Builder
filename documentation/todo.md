@@ -55,4 +55,6 @@
   > https://openlibrary.org/search.json?author=Brandon+Sanderson
   > https://covers.openlibrary.org/b/id/{cover_i}-L.jpg
 - Add error-handling in fetch nasa images - function(s)
-- add alt-text to images
+- add alt-text to images - dynamically
+- animations, especially how the cards are displayed
+- more categories

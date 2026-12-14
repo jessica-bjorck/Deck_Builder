@@ -93,10 +93,19 @@ async function renderRadioBooks() {
 }
 
 // ------------------------------------------------------------ //
+
+// render character-card
+function renderCharacterCard(characters, cardImg) {
+  // call create card-template function
+  createCardTemplate(characters, "name", "characterImgClass", cardImg);
+}
+
+// ------------------------------------------------------------ //
+
 // render item-card
-function renderItemCard(items, cardImg, nasaImages) {
+function renderItemCard(items, cardImg) {
   // create card
-  createCardTemplate(items, "name", "itemImgClass", nasaImages, cardImg);
+  createCardTemplate(items, "name", "itemImgClass", cardImg);
 }
 
 // ------------------------------------------------------------ //
@@ -206,7 +215,6 @@ function createCardTemplate(
   categoryArray,
   categorySpecificProp,
   imageClass,
-  nasaImages,
   cardImg,
 ) {
   const cardTemplate = document.querySelector(".cardTemplate");
@@ -218,7 +226,7 @@ function createCardTemplate(
     cloneCardTemplate.querySelector(".cardHeading").textContent =
       category[categorySpecificProp];
     cloneCardTemplate.querySelector("img").className = imageClass;
-    // cloneCardTemplate.querySelector("img").src = cardImg;
+    cloneCardTemplate.querySelector("img").src = cardImg;
 
     const cardTemplateContainer = document.querySelector(
       ".cardTemplateContainer",
@@ -274,6 +282,7 @@ const characterButton = document.querySelector(".characterButton");
 characterButton.addEventListener("click", async () => {
   const characters = await getCharacters();
   const items = await getItems();
+  const nasaImages = await getNasaImagesBySearchWord("Pillars of creation");
 
   const selectedCharacter = document.querySelector(
     "input[name='character']:checked",
@@ -292,36 +301,41 @@ characterButton.addEventListener("click", async () => {
   const chosenCharacter = characters.find((character) => {
     return character.id === selectedCharacterId;
   });
+  const cardImg = insertCardImg(nasaImages);
+  renderCharacterCard([chosenCharacter], cardImg);
 });
 
 // ------------------------------------------------------------ //
 
 const itemButton = document.querySelector(".itemButton");
 
-(itemButton.addEventListener("click", async () => {
+itemButton.addEventListener("click", async () => {
   const items = await getItems();
-  const nasaImages = await getNasaImagesBySearchWord();
-  console.log(nasaImages);
-  console.table(nasaImages.collection.items);
+  const nasaImages = await getNasaImagesBySearchWord("Supernova remnant");
 
+  //   get the pressed/chosen radio-button
   const selectedItem = document.querySelector("input[name='item']:checked");
   const selectedItemId = selectedItem.id;
   //   find matching item in items-array
   const chosenItemCard = items.find((item) => {
     return parseInt(item.id) === parseInt(selectedItemId);
   });
-  renderItemCard([chosenItemCard]);
-  console.log(chosenItemCard);
-}),
-  // ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ //
 
-  // nasa //
+  const cardImg = insertCardImg(nasaImages);
+  renderItemCard([chosenItemCard], cardImg);
 
-  // get random index for items(images)-array
-  function getRandomImgIndex(num) {
-    const randomIndex = Math.floor(Math.random() * num + 1);
-    return randomIndex;
-  });
+  console.log(cardImg);
+});
+
+// ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ //
+
+// nasa //
+
+// get random index for items(images)-array
+function getRandomImgIndex(num) {
+  const randomIndex = Math.floor(Math.random() * num);
+  return randomIndex;
+}
 
 // ------------------------------------------------------------ //
 
@@ -347,13 +361,9 @@ function getImageSetup(nasaImages, index) {
 // ------------------------------------------------------------ //
 
 // render cardImg in card-template
-function insertCardImg(nasaImages, searchWord, index = null) {
-  getNasaImagesBySearchWord(searchWord);
-
-  getRandomImgIndex();
-
+function insertCardImg(nasaImages, index = null) {
   if (index === null) {
-    const numberOfImages = nasaImages.collection.items.length - 1;
+    const numberOfImages = nasaImages.collection.items.length;
     const randomIndex = getRandomImgIndex(numberOfImages);
     index = randomIndex;
   }

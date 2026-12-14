@@ -39,5 +39,13 @@
 
 .cardTemplateContainer {
   width: 90vw;
-  background-color: white;
+  display: flex;
+  flex-direction: row;
+}
+
+/* style cards by category */
+
+/* style card based on the image-class-category */
+.cardContainer:has(.itemImgClass) {
+  background-color: pink;
 }
