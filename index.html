@@ -8,6 +8,7 @@
     <link rel="stylesheet" href="css/header.css" />
     <link rel="stylesheet" href="css/main.css" />
     <link rel="stylesheet" href="css/form.css" />
+    <link rel="stylesheet" href="css/templates.css" />
     <link rel="stylesheet" href="css/card.css" />
     <link rel="stylesheet" href="css/footer.css" />
     <script src="javascript/card.js" defer></script>
@@ -20,7 +21,7 @@
   </head>
   <body>
     <header>
-      <h1>Create your Cosmere Staring Deck</h1>
+      <h1>Create your Cosmere Starting Deck</h1>
       <p class="introText">Enter the Cosmere Universe</p>
     </header>
 
@@ -28,17 +29,29 @@
       <h2>Deck Builder</h2>
 
       <form class="deckBuilderForm">
-        <fieldset class="radioBooks">
-          <legend class="radioLegendBook">Choose a book:</legend>
-        </fieldset>
+        <div class="fieldContainer">
+          <fieldset class="radioBooks">
+            <legend class="radioLegendBook">Choose a book:</legend>
+          </fieldset>
 
-        <fieldset class="radioCharacters">
-          <legend class="radioLegendCharacter">Choose a character:</legend>
-        </fieldset>
+          <button type="button" class="bookButton">Select book</button>
+        </div>
 
-        <fieldset class="radioItems">
-          <legend class="radioLegendItem">Choose an item:</legend>
-        </fieldset>
+        <div class="fieldContainerCharacters">
+          <fieldset class="radioCharacters">
+            <legend class="radioLegendCharacter">Choose a character:</legend>
+          </fieldset>
+          <button type="button" class="characterButton">
+            Select character
+          </button>
+        </div>
+
+        <div class="fieldContainerItems">
+          <fieldset class="radioItems">
+            <legend class="radioLegendItem">Choose an itemcard:</legend>
+          </fieldset>
+          <button type="button" class="itemButton">Select itemcard</button>
+        </div>
 
         <!-- <div class="cardsContainer">
           <div class="card">
@@ -83,9 +96,10 @@
           </div>
         </div> -->
       </form>
+      
     </section>
-
-    <footer></footer>
+    <div class="cardTemplateContainer"></div>
+    <footer><small>Jessica Björck, 2026</small></footer>
 
     <!-- Templates  -->
 
@@ -105,10 +119,16 @@
       </div>
     </template>
 
-    <!-- Radio Template: fill in dynamically with JS - different categories -->
+    <!-- Radio Template for books and characters: fill in dynamically with JS -->
     <template class="radioTemplate">
       <label for=""></label>
-      <input type="radio" class="" name="" />
+      <input type="radio" class="" id="" name="" />
+
+      <!-- Radio Template for itemcards -->
+    <template class="radioItemTemplate">
+      <label for=""></label>
+      <input type="radio" class="radioItemClass" id="" name="item" />
+      <div class="itemCardContainer"></div>
     </template>
   </body>
 </html>

@@ -45,6 +45,8 @@ async function getCharacters() {
   return characters;
 }
 
+// ------------------------------------------------------------ //
+
 // fetch books-array
 async function getBooks() {
   const response = await fetch(cosmereTrackerBooks);
@@ -54,6 +56,8 @@ async function getBooks() {
 
   return books;
 }
+
+// ------------------------------------------------------------ //
 
 // fetch worlds-array
 async function getWorlds() {
@@ -65,9 +69,19 @@ async function getWorlds() {
   return worlds;
 }
 
-async function renderRadioGroups() {
+// ------------------------------------------------------------ //
+
+async function getItems() {
+  const response = await fetch("./data/items.json");
+  let items = response.json();
+
+  return items;
+}
+
+// ------------------------------------------------------------ //
+
+async function renderRadioBooks() {
   const books = await getBooks();
-  const characters = await getCharacters();
 
   // send books-array into function - create radio-template
   createRadioTemplate(
@@ -77,9 +91,14 @@ async function renderRadioGroups() {
     "radioButtonBook",
     "title",
   );
-  //  -||- characters-array
+}
+
+// ------------------------------------------------------------ //
+
+function renderRadioCharacters(filteredArray) {
+  console.log("Rendering characters:", filteredArray);
   createRadioTemplate(
-    characters,
+    filteredArray,
     document.querySelector(".radioCharacters"),
     "character",
     "radioButtonCharacter",
@@ -87,7 +106,9 @@ async function renderRadioGroups() {
   );
 }
 
-renderRadioGroups();
+renderRadioBooks();
+
+// ------------------------------------------------------------ //
 
 function createRadioTemplate(
   categoryArray,
@@ -97,6 +118,10 @@ function createRadioTemplate(
   categorySpecProp,
 ) {
   const radioTemplate = document.querySelector(".radioTemplate");
+
+  //   remove characters from previous chocie of book => render the newly chosen book
+  fieldsetContainer.replaceChildren();
+
   categoryArray.forEach((category) => {
     // clone radio-button template
     const cloneRadioTemplate = radioTemplate.content.cloneNode(true);
@@ -121,20 +146,33 @@ function createRadioTemplate(
 
 // ------------------------------------------------------------ //
 
+function renderRadioItemTemplate(items) {
+  const radioItemTemplate = document.querySelector(".radioItemTemplate");
+
+  items.forEach((item) => {
+    // clone radioItem-button template
+    const cloneRadioItemTemplate = radioItemTemplate.content.cloneNode(true);
+
+    // insert item-name
+    cloneRadioItemTemplate.querySelector("label").textContent = item.itemName;
+
+    // insert attribute-values
+    cloneRadioItemTemplate.querySelector("label").htmlFor = item.id;
+    cloneRadioItemTemplate.querySelector("input").id = item.id;
+
+    // insert radio-group in fieldset container
+    const fieldContainerItems = document.querySelector(".fieldContainerItems");
+
+    fieldContainerItems.appendChild(cloneRadioItemTemplate);
+  });
+}
+
+// ------------------------------------------------------------ //
+
 // filter characters by choice of book
-async function filterCharactersByBooks(bookChoiceId) {
-  const response = await fetch(cosmereTrackerBooks);
-  let booksArray = await response.json();
-
-  const respons = await fetch(cosmereTrackerCharacters);
-  let charactersArray = await respons.json();
-
-  //   make into results-arrays
-  booksArray = booksArray.results;
-  charactersArray = charactersArray.results;
-
+function filterCharactersByBooks(bookChoiceId, characters, books) {
   // find book matching the selected book (by id)
-  const selectedBook = booksArray.find((book) => book.id === bookChoiceId);
+  const selectedBook = books.find((book) => book.id === bookChoiceId);
 
   // get the selected books Characters-array
   let charactersFullString = selectedBook.characters;
@@ -145,23 +183,129 @@ async function filterCharactersByBooks(bookChoiceId) {
     return characterId.slice(16);
   });
 
-  const filteredCharacters = charactersArray.filter((character) =>
+  const filteredCharacters = characters.filter((character) =>
     characterIds.includes(character.id),
   );
 
   console.log(filteredCharacters);
+  return filteredCharacters;
 }
-// filterCharactersByBooks();
 
 // ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ //
 
-// nasa //
+// Create and render cards - different categories //
 
-// get random index for items(images)-array
-function getRandomImgIndex(num) {
-  const randomIndex = Math.floor(Math.random() * num + 1);
-  return randomIndex;
+// create card template
+function createCardTemplate(categoryArray, categorySpecificProp, imageClass) {
+  const cardTemplate = document.querySelector(".cardTemplate");
+
+  categoryArray.forEach((category) => {
+    const cloneCardTemplate = cardTemplate.content.cloneNode(true);
+
+    // get h3-element
+    cloneCardTemplate.querySelector(".cardHeading").textContent =
+      category[categorySpecificProp];
+    cloneCardTemplate.querySelector("img").className = imageClass;
+
+    const cardTemplateContainer = document.querySelector(
+      ".cardTemplateContainer",
+    );
+    // append to the placed div-container
+    cardTemplateContainer.appendChild(cardTemplate);
+  });
 }
+
+async function renderCardTemplate(characters, nasaImages) {
+  createCardTemplate(characters, "name", ".itemCardClass");
+  insertCardImg(nasaImages, "Pillars of creation", ".itemCardClass");
+}
+
+renderCardTemplate();
+// ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ //
+
+// EventListeners Buttons
+
+// Choose book and render characters-radio buttons
+const bookButton = document.querySelector(".bookButton");
+
+const radioBooks = document.querySelector(".radioBooks");
+const radioCharacters = document.querySelector(".radioCharacters");
+const fieldContainerCharacters = document.querySelector(
+  ".fieldContainerCharacters",
+);
+
+bookButton.addEventListener("click", (characters, books) => {
+  // the chosen radio-button
+  const selectedBook = document.querySelector("input[name='book']:checked");
+  const selectedBookId = selectedBook.value;
+
+  //   get filtered array
+  const filteredCharactersArray = filterCharactersByBooks(
+    selectedBookId,
+    characters,
+    books,
+  );
+
+  //   pass selected book into filter-function
+  renderRadioCharacters(filteredCharactersArray);
+
+  //   change visibility => show next field
+  radioCharacters.style.display = "block";
+
+  fieldContainerCharacters.style.display = "block";
+});
+
+// ------------------------------------------------------------ //
+
+// Add "click"-event to choose character-button --> render next part of form + render character- and world-cards
+
+const characterButton = document.querySelector(".characterButton");
+
+characterButton.addEventListener("click", (characters) => {
+  const selectedCharacter = document.querySelector(
+    "input[name='character']:checked",
+  );
+  const selectedCharacterId = selectedCharacter.value;
+
+  //  get elements that contain items
+  const radioItems = document.querySelector(".radioItems");
+  const fieldContainerItems = document.querySelector(".fieldContainerItems");
+
+  //   make next part of form available
+  radioItems.style.display = "block";
+  fieldContainerItems.style.display = "block";
+
+  // find matching character-id
+  const chosenCharacter = characters.find((character) => {
+    return character.id === selectedCharacterId;
+  });
+});
+
+// ------------------------------------------------------------ //
+
+const itemButton = document.querySelector(".itemButton");
+
+(itemButton.addEventListener("click", (items) => {
+  const selectedItem = document.querySelector("input[name='item']:checked");
+  const selectedItemId = selectedItem.id;
+
+  //   find matching item in items-array
+  const chosenItemCard = items.find((item) => {
+    item.id === selectedItemId;
+    return chosenItemCard;
+  });
+  //   console.table(chosenCharacter);
+  //   console.log(chosenCharacter.name);
+}),
+  // ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ //
+
+  // nasa //
+
+  // get random index for items(images)-array
+  function getRandomImgIndex(num) {
+    const randomIndex = Math.floor(Math.random() * num + 1);
+    return randomIndex;
+  });
 
 // ------------------------------------------------------------ //
 
@@ -180,19 +324,15 @@ async function getNasaImagesBySearchWord(searchWord) {
 // pass nasaImages as argument to extract different instances/constellations/ways to get image/es
 function getImageSetup(nasaImages, index) {
   const cardImages = nasaImages.collection.items[index].links[0].href;
-  //   console.log(nasaImages.collection.items);
-  //   console.log(nasaImages.collection.items.length);
-  //   console.log(index);
-  //   console.log(typeof index);
-  //   console.log(nasaImages.collection.items[index]);
+
   return cardImages;
 }
 
 // ------------------------------------------------------------ //
 
 // render cardImg in card-template
-async function insertCardImg(searchWord, imageclass, index = null) {
-  const nasaImages = await getNasaImagesBySearchWord(searchWord);
+function insertCardImg(nasaImages, searchWord, imageclass, index = null) {
+  getNasaImagesBySearchWord(searchWord);
 
   if (index === null) {
     const numberOfImages = nasaImages.collection.items.length - 1;
@@ -210,9 +350,9 @@ async function insertCardImg(searchWord, imageclass, index = null) {
 // ------------------------------------------------------------ //
 
 // call function for different card-categories
-// insertCardImg("star cluster", ".one", 2);
-// insertCardImg("planet horizon", ".two");
-// insertCardImg("supernova Remnant", ".three");
+insertCardImg("star cluster", ".bookImgClass", 2);
+insertCardImg("planet horizon", ".characterImgClass");
+insertCardImg("supernova Remnant", ".itemImgClass");
 
 // ------------------------------------------------------------ //
 

@@ -1,7 +1,3 @@
-// render template-card
-
-// First: make the first steps in form, then come back here
-
 // async function renderCard() {
 //   const charactersCardArray = await getCharacters();
 //   const worldsCardArray = await getWorlds();
@@ -62,7 +58,7 @@
 //   });
 // }
 
-// // FUNCTION CALLS //
+// FUNCTION CALLS //
 
 // getCharacters();
 // getWorlds();

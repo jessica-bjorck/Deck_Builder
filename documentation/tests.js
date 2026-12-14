@@ -211,7 +211,7 @@ async function getBookCharacters() {
       return characterIds;
     }),
   );
-    console.log(bookCharacters);
+  console.log(bookCharacters);
   return bookCharacters;
 }
 
@@ -252,21 +252,19 @@ async function insertCharacterObjectsInBooksMap() {
   return insertBookCharacters;
 }
 
-
 async function placeContext(n) {
   const insertArray = await insertCharacterObjectsInBooksMap();
   const booksMap = await getBooksByIdNameCharacterIds();
 
-
   let newBooks = "";
 
-  if (n === n) {
-    console.log(newBooks);
-    return (newBooks.map((n) => {
-        return 
-    }) booksMap[n].characters = insertArray[n]);
-  }
-  console.groupCollapsed(`Check Type - Array: newBooks`);
+  // if (n === n) {
+  //   console.log(newBooks);
+  //   return (newBooks.map((n) => {
+  //       return
+  //   }) booksMap[n].characters = insertArray[n]);
+  // }
+  // console.groupCollapsed(`Check Type - Array: newBooks`);
 
   console.log({
     value: newBooks,
