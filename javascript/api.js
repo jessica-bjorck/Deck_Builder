@@ -73,11 +73,10 @@ async function getWorlds() {
 
 async function getItems() {
   const response = await fetch("./data/items.json");
-  let items = response.json();
+  let items = await response.json();
 
   return items;
 }
-
 // ------------------------------------------------------------ //
 
 async function renderRadioBooks() {
@@ -91,6 +90,13 @@ async function renderRadioBooks() {
     "radioButtonBook",
     "title",
   );
+}
+
+// ------------------------------------------------------------ //
+// render item-card
+function renderItemCard(items, cardImg, nasaImages) {
+  // create card
+  createCardTemplate(items, "name", "itemImgClass", nasaImages, cardImg);
 }
 
 // ------------------------------------------------------------ //
@@ -154,16 +160,16 @@ function renderRadioItemTemplate(items) {
     const cloneRadioItemTemplate = radioItemTemplate.content.cloneNode(true);
 
     // insert item-name
-    cloneRadioItemTemplate.querySelector("label").textContent = item.itemName;
+    cloneRadioItemTemplate.querySelector("label").textContent = item.name;
 
     // insert attribute-values
     cloneRadioItemTemplate.querySelector("label").htmlFor = item.id;
     cloneRadioItemTemplate.querySelector("input").id = item.id;
 
     // insert radio-group in fieldset container
-    const fieldContainerItems = document.querySelector(".fieldContainerItems");
+    const radioItems = document.querySelector(".radioItems");
 
-    fieldContainerItems.appendChild(cloneRadioItemTemplate);
+    radioItems.appendChild(cloneRadioItemTemplate);
   });
 }
 
@@ -196,31 +202,32 @@ function filterCharactersByBooks(bookChoiceId, characters, books) {
 // Create and render cards - different categories //
 
 // create card template
-function createCardTemplate(categoryArray, categorySpecificProp, imageClass) {
+function createCardTemplate(
+  categoryArray,
+  categorySpecificProp,
+  imageClass,
+  nasaImages,
+  cardImg,
+) {
   const cardTemplate = document.querySelector(".cardTemplate");
 
   categoryArray.forEach((category) => {
     const cloneCardTemplate = cardTemplate.content.cloneNode(true);
-
+    // insertCardImg(nasaImages, "Supernova remnant");
     // get h3-element
     cloneCardTemplate.querySelector(".cardHeading").textContent =
       category[categorySpecificProp];
     cloneCardTemplate.querySelector("img").className = imageClass;
+    // cloneCardTemplate.querySelector("img").src = cardImg;
 
     const cardTemplateContainer = document.querySelector(
       ".cardTemplateContainer",
     );
     // append to the placed div-container
-    cardTemplateContainer.appendChild(cardTemplate);
+    cardTemplateContainer.appendChild(cloneCardTemplate);
   });
 }
 
-async function renderCardTemplate(characters, nasaImages) {
-  createCardTemplate(characters, "name", ".itemCardClass");
-  insertCardImg(nasaImages, "Pillars of creation", ".itemCardClass");
-}
-
-renderCardTemplate();
 // ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ //
 
 // EventListeners Buttons
@@ -234,7 +241,10 @@ const fieldContainerCharacters = document.querySelector(
   ".fieldContainerCharacters",
 );
 
-bookButton.addEventListener("click", (characters, books) => {
+bookButton.addEventListener("click", async () => {
+  const characters = await getCharacters();
+  const books = await getBooks();
+
   // the chosen radio-button
   const selectedBook = document.querySelector("input[name='book']:checked");
   const selectedBookId = selectedBook.value;
@@ -248,7 +258,7 @@ bookButton.addEventListener("click", (characters, books) => {
 
   //   pass selected book into filter-function
   renderRadioCharacters(filteredCharactersArray);
-
+  //   renderRadioItemTemplate(items);
   //   change visibility => show next field
   radioCharacters.style.display = "block";
 
@@ -261,7 +271,10 @@ bookButton.addEventListener("click", (characters, books) => {
 
 const characterButton = document.querySelector(".characterButton");
 
-characterButton.addEventListener("click", (characters) => {
+characterButton.addEventListener("click", async () => {
+  const characters = await getCharacters();
+  const items = await getItems();
+
   const selectedCharacter = document.querySelector(
     "input[name='character']:checked",
   );
@@ -270,7 +283,7 @@ characterButton.addEventListener("click", (characters) => {
   //  get elements that contain items
   const radioItems = document.querySelector(".radioItems");
   const fieldContainerItems = document.querySelector(".fieldContainerItems");
-
+  renderRadioItemTemplate(items);
   //   make next part of form available
   radioItems.style.display = "block";
   fieldContainerItems.style.display = "block";
@@ -285,17 +298,20 @@ characterButton.addEventListener("click", (characters) => {
 
 const itemButton = document.querySelector(".itemButton");
 
-(itemButton.addEventListener("click", (items) => {
+(itemButton.addEventListener("click", async () => {
+  const items = await getItems();
+  const nasaImages = await getNasaImagesBySearchWord();
+  console.log(nasaImages);
+  console.table(nasaImages.collection.items);
+
   const selectedItem = document.querySelector("input[name='item']:checked");
   const selectedItemId = selectedItem.id;
-
   //   find matching item in items-array
   const chosenItemCard = items.find((item) => {
-    item.id === selectedItemId;
-    return chosenItemCard;
+    return parseInt(item.id) === parseInt(selectedItemId);
   });
-  //   console.table(chosenCharacter);
-  //   console.log(chosenCharacter.name);
+  renderItemCard([chosenItemCard]);
+  console.log(chosenItemCard);
 }),
   // ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ //
 
@@ -324,15 +340,17 @@ async function getNasaImagesBySearchWord(searchWord) {
 // pass nasaImages as argument to extract different instances/constellations/ways to get image/es
 function getImageSetup(nasaImages, index) {
   const cardImages = nasaImages.collection.items[index].links[0].href;
-
+  console.log(cardImages);
   return cardImages;
 }
 
 // ------------------------------------------------------------ //
 
 // render cardImg in card-template
-function insertCardImg(nasaImages, searchWord, imageclass, index = null) {
+function insertCardImg(nasaImages, searchWord, index = null) {
   getNasaImagesBySearchWord(searchWord);
+
+  getRandomImgIndex();
 
   if (index === null) {
     const numberOfImages = nasaImages.collection.items.length - 1;
@@ -341,18 +359,15 @@ function insertCardImg(nasaImages, searchWord, imageclass, index = null) {
   }
 
   const cardImg = getImageSetup(nasaImages, index);
-
-  const figureImage = document.querySelector(imageclass);
-
-  figureImage.setAttribute("src", cardImg);
+  return cardImg;
 }
 
 // ------------------------------------------------------------ //
 
 // call function for different card-categories
-insertCardImg("star cluster", ".bookImgClass", 2);
-insertCardImg("planet horizon", ".characterImgClass");
-insertCardImg("supernova Remnant", ".itemImgClass");
+// insertCardImg("star cluster", ".bookImgClass", 2);
+// insertCardImg("planet horizon", ".characterImgClass");
+// insertCardImg("supernova Remnant", ".itemImgClass");
 
 // ------------------------------------------------------------ //
 
@@ -370,8 +385,7 @@ async function setBackgroundImg() {
   body.style.backgroundImage = `url(${backgroundImg})`;
 }
 
-setBackgroundImg();
-
 // ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ //
 
 // FUNCTION CALLS //
+setBackgroundImg();
