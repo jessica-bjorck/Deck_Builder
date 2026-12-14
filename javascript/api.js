@@ -45,6 +45,8 @@ async function getCharacters() {
   return characters;
 }
 
+// ------------------------------------------------------------ //
+
 // fetch books-array
 async function getBooks() {
   const response = await fetch(cosmereTrackerBooks);
@@ -55,6 +57,8 @@ async function getBooks() {
   return books;
 }
 
+// ------------------------------------------------------------ //
+
 // fetch worlds-array
 async function getWorlds() {
   const response = await fetch(cosmereTrackerWorlds);
@@ -64,6 +68,17 @@ async function getWorlds() {
 
   return worlds;
 }
+
+// ------------------------------------------------------------ //
+
+async function getItems() {
+  const response = await fetch("./data/items.json");
+  const items = response.json();
+
+  return items;
+}
+
+// ------------------------------------------------------------ //
 
 async function renderRadioBooks() {
   const books = await getBooks();
@@ -78,6 +93,8 @@ async function renderRadioBooks() {
   );
 }
 
+// ------------------------------------------------------------ //
+
 function renderRadioCharacters(filteredArray) {
   console.log("Rendering characters:", filteredArray);
   createRadioTemplate(
@@ -90,6 +107,8 @@ function renderRadioCharacters(filteredArray) {
 }
 
 renderRadioBooks();
+
+// ------------------------------------------------------------ //
 
 function createRadioTemplate(
   categoryArray,
@@ -125,7 +144,9 @@ function createRadioTemplate(
   });
 }
 
-async function crenderRadioItemTemplate() {
+// ------------------------------------------------------------ //
+
+async function renderRadioItemTemplate() {
   const response = await fetch("/data/items.json");
   const items = await response.json();
 
@@ -183,6 +204,39 @@ async function filterCharactersByBooks(bookChoiceId) {
   return filteredCharacters;
 }
 
+// ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ //
+
+// Create and render cards - different categories //
+
+// create card template
+function createCardTemplate(categoryArray, categorySpecificProp, imageClass) {
+  const cardTemplate = document.querySelector(".cardTemplate");
+
+  categoryArray.forEach((category) => {
+    const cloneCardTemplate = cardTemplate.content.cloneNode(true);
+
+    // get h3-element
+    cloneCardTemplate.querySelector(".cardHeading").textContent =
+      category[categorySpecificProp];
+    cloneCardTemplate.querySelector("img").className = imageClass;
+
+    const cardTemplateContainer = document.querySelector(
+      ".cardTemplateContainer",
+    );
+    // append to the placed div-container
+    cardTemplateContainer.appendChild(cardTemplate);
+  });
+}
+
+async function renderCardTemplate() {
+  const characters = await getCharacters();
+  const items = await getItems();
+
+  createCardTemplate(characters, "name", ".itemCardClass");
+  insertCardImg("Pillars of creation", ".itemCardClass");
+}
+
+renderCardTemplate();
 // ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ //
 
 // EventListeners Buttons
@@ -243,6 +297,8 @@ characterButton.addEventListener("click", async () => {
   });
 });
 
+// ------------------------------------------------------------ //
+
 const itemButton = document.querySelector(".itemButton");
 
 (itemButton.addEventListener("click", async () => {
@@ -256,7 +312,7 @@ const itemButton = document.querySelector(".itemButton");
   const chosenItemCard = items.find((item) => {
     item.id === selectedItemId;
   });
-
+  return chosenItemCard;
   //   console.table(chosenCharacter);
   //   console.log(chosenCharacter.name);
 }),
@@ -317,9 +373,9 @@ async function insertCardImg(searchWord, imageclass, index = null) {
 // ------------------------------------------------------------ //
 
 // call function for different card-categories
-// insertCardImg("star cluster", ".one", 2);
-// insertCardImg("planet horizon", ".two");
-// insertCardImg("supernova Remnant", ".three");
+// insertCardImg("star cluster", ".bookImgClass", 2);
+// insertCardImg("planet horizon", ".characterImgClass");
+// insertCardImg("supernova Remnant", ".itemImgClass");
 
 // ------------------------------------------------------------ //
 

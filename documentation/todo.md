@@ -37,6 +37,12 @@
 - test map() and filter()
 - use async function with EventListener
 
+### NASA api
+
+- explore different search-queries and image-categories (to deduct which categories/search words to use)
+- create function to randomize card-images in different card-categories
+- find backgroundpicture for web page (body)
+
 ## MAYBETODO/WISHLIST
 
 - combine coppermind-api with cosmeretracker-api
@@ -49,3 +55,4 @@
   > https://openlibrary.org/search.json?author=Brandon+Sanderson
   > https://covers.openlibrary.org/b/id/{cover_i}-L.jpg
 - Add error-handling in fetch nasa images - function(s)
+- add alt-text to images
