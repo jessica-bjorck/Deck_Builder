@@ -41,14 +41,16 @@
           <fieldset class="radioCharacters">
             <legend class="radioLegendCharacter">Choose a character:</legend>
           </fieldset>
-          <button type="button" class="bookButton">Select character</button>
+          <button type="button" class="characterButton">
+            Select character
+          </button>
         </div>
 
         <div class="fieldContainerItems">
           <fieldset class="radioItems">
-            <legend class="radioLegendItem">Choose an item:</legend>
+            <legend class="radioLegendItem">Choose an itemcard:</legend>
           </fieldset>
-          <button type="button" class="bookButton">Select item</button>
+          <button type="button" class="itemButton">Select itemcard</button>
         </div>
 
         <!-- <div class="cardsContainer">
@@ -116,10 +118,16 @@
       </div>
     </template>
 
-    <!-- Radio Template: fill in dynamically with JS - different categories -->
+    <!-- Radio Template for books and characters: fill in dynamically with JS -->
     <template class="radioTemplate">
       <label for=""></label>
       <input type="radio" class="" name="" />
+
+      <!-- Radio Template for itemcards -->
+    <template class="radioItemTemplate">
+      <label for=""></label>
+      <input type="radio" class="" name="" />
+      <img src="" alt="">
     </template>
   </body>
 </html>

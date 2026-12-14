@@ -189,33 +189,48 @@ bookButton.addEventListener("click", async () => {
   fieldContainerCharacters.style.display = "block";
 });
 
-// confirmBook.addEventListener("click", () => {
-//   const selectedBook = document.querySelector('input[name="book"]:checked');
+// ------------------------------------------------------------ //
 
-//   if (selectedBook === null) {
-//     return;
-//   }
+// Add "click"-event to choose character-button --> render next part of form + render character- and world-cards
 
-//   const selectedBookId = selectedBook.value;
+const characterButton = document.querySelector(".characterButton");
 
-// Find selected book
+(characterButton.addEventListener("click", async () => {
+  let response = await fetch(cosmereTrackerCharacters);
+  let charactersCharactersArray = await response.json();
+  charactersCharactersArray = charactersCharactersArray.results;
 
-// Filter characters
+  const selectedCharacter = document.querySelector(
+    "input[name='character']:checked",
+  );
+  const selectedCharacterId = selectedCharacter.value;
 
-// Render character radio buttons
+  // find matching character-id
+  const chosenCharacter = charactersCharactersArray.find((character) => {
+    return character.id === selectedCharacterId;
+  });
 
-// Show next fieldset
-// });
+  //  get elements that contain items
+  const radioItems = document.querySelector(".radioItems");
+  const fieldContainerItems = document.querySelector(".fieldContainerItems");
 
-// ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ //
+  radioItems.style.display = "block";
+  fieldContainerItems.style.display = "block";
 
-// nasa //
+  //   console.table(chosenCharacter);
+  //   console.log(chosenCharacter.name);
 
-// get random index for items(images)-array
-function getRandomImgIndex(num) {
-  const randomIndex = Math.floor(Math.random() * num + 1);
-  return randomIndex;
-}
+  // RENDER CARD
+}),
+  // ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ //
+
+  // nasa //
+
+  // get random index for items(images)-array
+  function getRandomImgIndex(num) {
+    const randomIndex = Math.floor(Math.random() * num + 1);
+    return randomIndex;
+  });
 
 // ------------------------------------------------------------ //
 
