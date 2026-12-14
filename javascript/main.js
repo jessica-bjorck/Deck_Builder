@@ -1,35 +1,22 @@
-// create semi-dynamic function to create a fieldset group of radio-buttons
-async function getBooks() {
-  const response = await fetch("./data/characters.json");
-  const books = await response.json();
-  console.log(books);
-  return books;
-}
+// EventListeners Buttons
 
-// make array available to createRadioTemplate
-async function getCategoryArray() {
-  const books = await getBooks();
+// Choose book
+// const bookButton = document.querySelector(".bookButton");
 
-  createRadioTemplate(books, document.querySelector(".radioFieldset"));
-}
+// const radioBooks = document.querySelectorAll(".radioBooks");
 
-getCategoryArray();
+// radioBooks.addEventListener("change", (event) => {
+//   const selectedBookId = event.target.value;
 
-function createRadioTemplate(categoryArray, fieldsetContainer) {
-  const className = "booksClass";
-  const attribute = "attributeName";
+//   console.log(selectedBookId);
+// });
 
-  const radioTemplate = document.querySelector(".radioTemplate");
+// const radioBooks = document.querySelector(".radioBooks");
 
-  categoryArray.forEach((category) => {
-    // clone radio-button template
-    const cloneRadioTemplate = radioTemplate.content.cloneNode(true);
-    cloneRadioTemplate.querySelector("label").textContent = category.title;
-    // insert attribute-values
-    cloneRadioTemplate.querySelector("input").name = attribute;
-    cloneRadioTemplate.querySelector("label").for = attribute;
-    cloneRadioTemplate.querySelector("input").class = className;
-    // append button to the fieldsetContainer (that will be passed in as an argument)
-    fieldsetContainer.appendChild(cloneRadioTemplate);
-  });
-}
+// radioBooks.addEventListener("change", (event) => {
+//   const selectedBookId = event.target.value;
+
+//   console.log(selectedBookId);
+// });
+
+// FUNCTION CALLS //

@@ -93,3 +93,45 @@ https://coppermind.net/w/api.php?action=parse&page=Mistborn%20era%201&prop=text&
 #### Worlds API endpoint
 
 <https://cosmeretracker.com/api/worlds>
+
+## NASA API
+
+### Base api
+
+https://images-api.nasa.gov
+
+### Search for image
+
+> const nasaImageApi = `https://images-api.nasa.gov/search?q=//${encodeURIComponent(search)}&media_type=image&page_size=10`;
+
+### Test function-call to Nasa-api by sewrch-word
+
+> getNasaImageBySearchWord("star cluster");
+> getNasaImageBySearchWord("sun flare");
+> getNasaImageBySearchWord("saturn");
+> getNasaImageBySearchWord("nebula");
+> getNasaImageBySearchWord("starburst galaxy");
+
+### Interesting keywords
+
+> getNasaImageBySearchWord("sun sdo");
+> getNasaImageBySearchWord("planetary nebula");
+> getNasaImageBySearchWord("supernova remnant");
+> getNasaImage("pillars of creation");
+
+### abilities/powers
+
+> getNasaImageBySearchWord("dark matter");
+
+### a few interesting worlds
+
+> getNasaImageBySearchWord("sun surface");
+
+### a few interesting worlds
+
+> getNasaImageBySearchWord("exoplanet surface");
+
+### background-image body-element
+
+> https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e002049/GSFC_20171208_Archive_e002049~large.jpg
+> https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e001549/GSFC_20171208_Archive_e001549~orig.jpg
