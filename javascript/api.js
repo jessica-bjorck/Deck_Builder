@@ -125,6 +125,30 @@ function createRadioTemplate(
   });
 }
 
+async function crenderRadioItemTemplate() {
+  const response = await fetch("/data/items.json");
+  const items = await response.json();
+
+  const radioItemTemplate = document.querySelector(".radioItemTemplate");
+
+  items.forEach((item) => {
+    // clone radioItem-button template
+    const cloneRadioItemTemplate = radioItemTemplate.content.cloneNode(true);
+
+    // insert item-name
+    cloneRadioItemTemplate.querySelector("label").textContent = item.itemName;
+
+    // insert attribute-values
+    cloneRadioItemTemplate.querySelector("label").htmlFor = item.id;
+    cloneRadioItemTemplate.querySelector("input").id = item.id;
+
+    // insert radio-group in fieldset container
+    const fieldContainerItems = document.querySelector(".fieldContainerItems");
+
+    fieldContainerItems.appendChild(cloneRadioItemTemplate);
+  });
+}
+
 // ------------------------------------------------------------ //
 
 // filter characters by choice of book
@@ -195,7 +219,7 @@ bookButton.addEventListener("click", async () => {
 
 const characterButton = document.querySelector(".characterButton");
 
-(characterButton.addEventListener("click", async () => {
+characterButton.addEventListener("click", async () => {
   let response = await fetch(cosmereTrackerCharacters);
   let charactersCharactersArray = await response.json();
   charactersCharactersArray = charactersCharactersArray.results;
@@ -205,22 +229,36 @@ const characterButton = document.querySelector(".characterButton");
   );
   const selectedCharacterId = selectedCharacter.value;
 
-  // find matching character-id
-  const chosenCharacter = charactersCharactersArray.find((character) => {
-    return character.id === selectedCharacterId;
-  });
-
   //  get elements that contain items
   const radioItems = document.querySelector(".radioItems");
   const fieldContainerItems = document.querySelector(".fieldContainerItems");
 
+  //   make next part of form available
   radioItems.style.display = "block";
   fieldContainerItems.style.display = "block";
 
+  // find matching character-id
+  const chosenCharacter = charactersCharactersArray.find((character) => {
+    return character.id === selectedCharacterId;
+  });
+});
+
+const itemButton = document.querySelector(".itemButton");
+
+(itemButton.addEventListener("click", async () => {
+  const response = await fetch("/data/items.json");
+  const items = await response.json();
+
+  const selectedItem = document.querySelector("input[name='item']:checked");
+  const selectedItemId = selectedItem.id;
+
+  //   find matching item in items-array
+  const chosenItemCard = items.find((item) => {
+    item.id === selectedItemId;
+  });
+
   //   console.table(chosenCharacter);
   //   console.log(chosenCharacter.name);
-
-  // RENDER CARD
 }),
   // ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ //
 
