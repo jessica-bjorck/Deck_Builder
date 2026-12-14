@@ -65,9 +65,8 @@ async function getWorlds() {
   return worlds;
 }
 
-async function renderRadioGroups() {
+async function renderRadioBooks() {
   const books = await getBooks();
-  const characters = await getCharacters();
 
   // send books-array into function - create radio-template
   createRadioTemplate(
@@ -77,9 +76,12 @@ async function renderRadioGroups() {
     "radioButtonBook",
     "title",
   );
-  //  -||- characters-array
+}
+
+function renderRadioCharacters(filteredArray) {
+  console.log("Rendering characters:", filteredArray);
   createRadioTemplate(
-    characters,
+    filteredArray,
     document.querySelector(".radioCharacters"),
     "character",
     "radioButtonCharacter",
@@ -87,7 +89,7 @@ async function renderRadioGroups() {
   );
 }
 
-renderRadioGroups();
+renderRadioBooks();
 
 function createRadioTemplate(
   categoryArray,
@@ -97,6 +99,10 @@ function createRadioTemplate(
   categorySpecProp,
 ) {
   const radioTemplate = document.querySelector(".radioTemplate");
+
+  //   remove characters from previous chocie of book => render the newly chosen book
+  fieldsetContainer.replaceChildren();
+
   categoryArray.forEach((category) => {
     // clone radio-button template
     const cloneRadioTemplate = radioTemplate.content.cloneNode(true);
@@ -150,8 +156,56 @@ async function filterCharactersByBooks(bookChoiceId) {
   );
 
   console.log(filteredCharacters);
+  return filteredCharacters;
 }
-// filterCharactersByBooks();
+
+// ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ //
+
+// EventListeners Buttons
+
+// Choose book and render characters-radio buttons
+const bookButton = document.querySelector(".bookButton");
+
+const radioBooks = document.querySelector(".radioBooks");
+const radioCharacters = document.querySelector(".radioCharacters");
+const fieldContainerCharacters = document.querySelector(
+  ".fieldContainerCharacters",
+);
+
+bookButton.addEventListener("click", async () => {
+  // the chosen radio-button
+  const selectedBook = document.querySelector("input[name='book']:checked");
+  const selectedBookId = selectedBook.value;
+
+  //   get filtered array
+  const filteredCharactersArray = await filterCharactersByBooks(selectedBookId);
+
+  //   pass selected book into filter-function
+  renderRadioCharacters(filteredCharactersArray);
+
+  //   change visibility => show next field
+  radioCharacters.style.display = "block";
+
+  fieldContainerCharacters.style.display = "block";
+});
+
+// confirmBook.addEventListener("click", () => {
+//   const selectedBook = document.querySelector('input[name="book"]:checked');
+
+//   if (selectedBook === null) {
+//     return;
+//   }
+
+//   const selectedBookId = selectedBook.value;
+
+// Find selected book
+
+// Filter characters
+
+// Render character radio buttons
+
+// Show next fieldset
+// });
 
 // ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ //
 

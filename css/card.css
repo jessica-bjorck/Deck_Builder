@@ -36,3 +36,11 @@
   object-fit: fill;
   height: 100%;
 }
+
+.fieldContainerCharacters {
+  display: none;
+}
+
+.fieldContainerItems {
+  display: none;
+}
