@@ -14,7 +14,7 @@
 // cosmere tracker //
 // include=relations -> include nested references to each other --->worlds<--->books<--->characters<---
 const cosmereTrackerCharacters =
-  "https://www.cosmeretracker.com/api/characters?pageSize=30&sort=name&include=relations";
+  "https://www.cosmeretracker.com/api/characters?pageSize=50&sort=name&include=relations";
 const cosmereTrackerWorlds =
   "https://www.cosmeretracker.com/api/worlds?pageSize=20&sort=name&include=relations";
 const cosmereTrackerBooks =
@@ -41,10 +41,8 @@ async function getCharacters() {
 
   // specify with .results -> send it as an array
   characters = characters.results;
-
   return characters;
 }
-
 // ------------------------------------------------------------ //
 
 // fetch books-array
@@ -111,7 +109,6 @@ function renderItemCard(items, cardImg) {
 // ------------------------------------------------------------ //
 
 function renderRadioCharacters(filteredArray) {
-  console.log("Rendering characters:", filteredArray);
   createRadioTemplate(
     filteredArray,
     document.querySelector(".radioCharacters"),
@@ -221,7 +218,7 @@ function createCardTemplate(
 
   categoryArray.forEach((category) => {
     const cloneCardTemplate = cardTemplate.content.cloneNode(true);
-    // insertCardImg(nasaImages, "Supernova remnant");
+
     // get h3-element
     cloneCardTemplate.querySelector(".cardHeading").textContent =
       category[categorySpecificProp];
@@ -283,6 +280,7 @@ characterButton.addEventListener("click", async () => {
   const characters = await getCharacters();
   const items = await getItems();
   const nasaImages = await getNasaImagesBySearchWord("Pillars of creation");
+  const worlds = await getWorlds();
 
   const selectedCharacter = document.querySelector(
     "input[name='character']:checked",
@@ -292,6 +290,7 @@ characterButton.addEventListener("click", async () => {
   //  get elements that contain items
   const radioItems = document.querySelector(".radioItems");
   const fieldContainerItems = document.querySelector(".fieldContainerItems");
+
   renderRadioItemTemplate(items);
   //   make next part of form available
   radioItems.style.display = "block";
