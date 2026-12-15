@@ -60,7 +60,7 @@ legend {
 .radioCharacters,
 .radioItems {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 1fr;
   align-items: center;
   gap: 16px;
   align-self: stretch;
@@ -79,6 +79,14 @@ input[type="radio"] {
 
 input[type="radio"]:checked {
   accent-color: #1e00f9;
+}
+
+.radioInputContainer {
+  padding-block: 8px;
+  display: flex;
+  flex-direction: row;
+  justify-content: left;
+  align-items: center;
 }
 
 /* turn parts of form on/off */
@@ -100,14 +108,19 @@ input[type="radio"]:checked {
     font-size: 18px;
   }
 
+  .radioInputContainer {
+    padding-inline: 16px;
+    padding-block: 8px;
+  }
+
   .radioBooks {
-    grid-template-columns: repeat(3, 4fr 1fr);
+    grid-template-columns: repeat(3, 1fr);
     border: solid 4px var(--soft-white);
   }
 
   .radioCharacters,
   .radioItems {
-    grid-template-columns: repeat(4, 4fr 1fr);
+    grid-template-columns: repeat(3, 1fr);
     border: solid 4px var(--soft-white);
   }
 
