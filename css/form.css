@@ -53,6 +53,11 @@ fieldset {
   /* border: 4px midnightblue; */
 }
 
+/* todo:how to style differently? */
+input[type="radio"]:checked .radioButtonCharacter {
+  accent-color: magenta;
+}
+
 input[type="radio"] {
   width: 18px;
   height: 18px;
@@ -61,3 +66,12 @@ input[type="radio"] {
 input[type="radio"]:checked {
   accent-color: #1e00f9;
 }
+
+/* turn parts of form on/off */
+/* todo: implement in eventlisteners */
+.hidden {
+  display: none;
+}
+
+/* @media {
+} */

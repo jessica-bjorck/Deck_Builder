@@ -11,6 +11,8 @@ body {
   background-color: rgb(240, 223, 254);
   font-family: Georgia, "Times New Roman", Times, serif;
   background-position: center;
+  background-attachment: fixed;
+  color: midnightBlue;
 }
 
 section {
@@ -21,6 +23,7 @@ section {
   justify-content: center;
   align-items: center;
   border-radius: 10px;
+  border: solid 6px white;
   box-shadow: 2px 2px 3px rgb(4, 11, 98);
 
   /* test-values */
@@ -42,8 +45,8 @@ p {
 h2 {
   /* test-values */
   color: midnightblue;
-  font-size: 32px;
+  font-size: 42px;
   padding-bottom: 16px;
   letter-spacing: 3px;
-  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  /* font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif; */
 }
