@@ -39,7 +39,7 @@ h2 {
   letter-spacing: 3px;
 }
 
-/* desctop view main */
+/* desktop view main */
 @media (min-width: 768px) {
   section {
     border: solid 6px white;
