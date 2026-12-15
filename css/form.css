@@ -73,5 +73,16 @@ input[type="radio"]:checked {
   display: none;
 }
 
-/* @media {
-} */
+@media (min-width: 750px) {
+  .radioBooks,
+  .radioCharacters,
+  .radioItems {
+    grid-template-columns: 2fr 1fr;
+    border: solid 2px white;
+  }
+  .deckBuilderForm {
+    display: flex;
+    flex-direction: column;
+    grid-template-columns: 1fr;
+  }
+}
