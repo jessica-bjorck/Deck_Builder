@@ -1,0 +1,7 @@
+:root {
+  /* Colors - preliminary palette from DD.
+       TODO: Confirm final colors and their usage with DD. */
+  --deep-blue: rgb(19, 19, 106);
+  --background-color-lavendel: rgb(139, 139, 247);
+  --background-color-main: rgb(12, 12, 112);
+}
