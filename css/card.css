@@ -1,13 +1,14 @@
-/* .cardsContainer {
-  width: 100%;
-  height: 100%;
-  display: flex;
-  flex-direction: row;
-  gap: 16px;
-  align-items: center;
-  justify-content: center;
-  padding: 32px;
-} */
+/* animation card */
+@keyframes fadeIn {
+  0% {
+    opacity: 0;
+    transform: translateX(10px);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(0);
+  }
+}
 
 .cardContainer {
   display: flex;
@@ -19,6 +20,10 @@
   background-color: whitesmoke;
   width: 243px;
   height: 340px;
+  margin-top: 32px;
+  margin-bottom: 64px;
+  animation: fadeIn 0.3s ease-out;
+  box-shadow: 3px 3px 6px midnightblue;
 }
 
 .cardFigure {
@@ -37,7 +42,29 @@
   height: 100%;
 }
 
+/* style position of cards */
 .cardTemplateContainer {
   width: 90vw;
-  background-color: white;
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  gap: 32px;
+}
+
+/* style cards by category */
+
+/* style card based on the image-class-category */
+.cardContainer:has(.characterImgClass) {
+  background-color: rgb(151, 222, 223);
+  border: solid 16px rgb(253, 253, 255);
+}
+
+.cardContainer:has(.worldImgClass) {
+  background-color: rgb(233, 140, 163);
+}
+
+.cardContainer:has(.itemImgClass) {
+  background-color: rgb(245, 233, 201);
+  border: solid 16px rgb(253, 253, 255);
 }

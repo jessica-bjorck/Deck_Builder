@@ -14,7 +14,7 @@
 // cosmere tracker //
 // include=relations -> include nested references to each other --->worlds<--->books<--->characters<---
 const cosmereTrackerCharacters =
-  "https://www.cosmeretracker.com/api/characters?pageSize=30&sort=name&include=relations";
+  "https://www.cosmeretracker.com/api/characters?pageSize=50&sort=name&include=relations";
 const cosmereTrackerWorlds =
   "https://www.cosmeretracker.com/api/worlds?pageSize=20&sort=name&include=relations";
 const cosmereTrackerBooks =
@@ -41,10 +41,8 @@ async function getCharacters() {
 
   // specify with .results -> send it as an array
   characters = characters.results;
-
   return characters;
 }
-
 // ------------------------------------------------------------ //
 
 // fetch books-array
@@ -73,11 +71,10 @@ async function getWorlds() {
 
 async function getItems() {
   const response = await fetch("./data/items.json");
-  let items = response.json();
+  let items = await response.json();
 
   return items;
 }
-
 // ------------------------------------------------------------ //
 
 async function renderRadioBooks() {
@@ -95,8 +92,23 @@ async function renderRadioBooks() {
 
 // ------------------------------------------------------------ //
 
+// render character-card
+function renderCharacterCard(characters, cardImg) {
+  // call create card-template function
+  createCardTemplate(characters, "name", "characterImgClass", cardImg);
+}
+
+// ------------------------------------------------------------ //
+
+// render item-card
+function renderItemCard(items, cardImg) {
+  // create card
+  createCardTemplate(items, "name", "itemImgClass", cardImg);
+}
+
+// ------------------------------------------------------------ //
+
 function renderRadioCharacters(filteredArray) {
-  console.log("Rendering characters:", filteredArray);
   createRadioTemplate(
     filteredArray,
     document.querySelector(".radioCharacters"),
@@ -154,16 +166,16 @@ function renderRadioItemTemplate(items) {
     const cloneRadioItemTemplate = radioItemTemplate.content.cloneNode(true);
 
     // insert item-name
-    cloneRadioItemTemplate.querySelector("label").textContent = item.itemName;
+    cloneRadioItemTemplate.querySelector("label").textContent = item.name;
 
     // insert attribute-values
     cloneRadioItemTemplate.querySelector("label").htmlFor = item.id;
     cloneRadioItemTemplate.querySelector("input").id = item.id;
 
     // insert radio-group in fieldset container
-    const fieldContainerItems = document.querySelector(".fieldContainerItems");
+    const radioItems = document.querySelector(".radioItems");
 
-    fieldContainerItems.appendChild(cloneRadioItemTemplate);
+    radioItems.appendChild(cloneRadioItemTemplate);
   });
 }
 
@@ -196,7 +208,12 @@ function filterCharactersByBooks(bookChoiceId, characters, books) {
 // Create and render cards - different categories //
 
 // create card template
-function createCardTemplate(categoryArray, categorySpecificProp, imageClass) {
+function createCardTemplate(
+  categoryArray,
+  categorySpecificProp,
+  imageClass,
+  cardImg,
+) {
   const cardTemplate = document.querySelector(".cardTemplate");
 
   categoryArray.forEach((category) => {
@@ -206,21 +223,16 @@ function createCardTemplate(categoryArray, categorySpecificProp, imageClass) {
     cloneCardTemplate.querySelector(".cardHeading").textContent =
       category[categorySpecificProp];
     cloneCardTemplate.querySelector("img").className = imageClass;
+    cloneCardTemplate.querySelector("img").src = cardImg;
 
     const cardTemplateContainer = document.querySelector(
       ".cardTemplateContainer",
     );
     // append to the placed div-container
-    cardTemplateContainer.appendChild(cardTemplate);
+    cardTemplateContainer.appendChild(cloneCardTemplate);
   });
 }
 
-async function renderCardTemplate(characters, nasaImages) {
-  createCardTemplate(characters, "name", ".itemCardClass");
-  insertCardImg(nasaImages, "Pillars of creation", ".itemCardClass");
-}
-
-renderCardTemplate();
 // ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ //
 
 // EventListeners Buttons
@@ -234,7 +246,10 @@ const fieldContainerCharacters = document.querySelector(
   ".fieldContainerCharacters",
 );
 
-bookButton.addEventListener("click", (characters, books) => {
+bookButton.addEventListener("click", async () => {
+  const characters = await getCharacters();
+  const books = await getBooks();
+
   // the chosen radio-button
   const selectedBook = document.querySelector("input[name='book']:checked");
   const selectedBookId = selectedBook.value;
@@ -249,10 +264,11 @@ bookButton.addEventListener("click", (characters, books) => {
   //   pass selected book into filter-function
   renderRadioCharacters(filteredCharactersArray);
 
+  //   renderRadioItemTemplate(items);
   //   change visibility => show next field
-  radioCharacters.style.display = "block";
+  radioCharacters.classList.remove("hidden");
 
-  fieldContainerCharacters.style.display = "block";
+  fieldContainerCharacters.classList.remove("hidden");
 });
 
 // ------------------------------------------------------------ //
@@ -261,7 +277,12 @@ bookButton.addEventListener("click", (characters, books) => {
 
 const characterButton = document.querySelector(".characterButton");
 
-characterButton.addEventListener("click", (characters) => {
+characterButton.addEventListener("click", async () => {
+  const characters = await getCharacters();
+  const items = await getItems();
+  const nasaImages = await getNasaImagesBySearchWord("Pillars of creation");
+  const worlds = await getWorlds();
+
   const selectedCharacter = document.querySelector(
     "input[name='character']:checked",
   );
@@ -271,41 +292,50 @@ characterButton.addEventListener("click", (characters) => {
   const radioItems = document.querySelector(".radioItems");
   const fieldContainerItems = document.querySelector(".fieldContainerItems");
 
+  renderRadioItemTemplate(items);
   //   make next part of form available
-  radioItems.style.display = "block";
-  fieldContainerItems.style.display = "block";
+  radioItems.classList.remove("hidden");
+  fieldContainerItems.classList.remove("hidden");
 
   // find matching character-id
   const chosenCharacter = characters.find((character) => {
     return character.id === selectedCharacterId;
   });
+  const cardImg = insertCardImg(nasaImages);
+  renderCharacterCard([chosenCharacter], cardImg);
 });
 
 // ------------------------------------------------------------ //
 
 const itemButton = document.querySelector(".itemButton");
 
-(itemButton.addEventListener("click", (items) => {
+itemButton.addEventListener("click", async () => {
+  const items = await getItems();
+  const nasaImages = await getNasaImagesBySearchWord("Supernova remnant");
+
+  //   get the pressed/chosen radio-button
   const selectedItem = document.querySelector("input[name='item']:checked");
   const selectedItemId = selectedItem.id;
-
   //   find matching item in items-array
   const chosenItemCard = items.find((item) => {
-    item.id === selectedItemId;
-    return chosenItemCard;
+    return parseInt(item.id) === parseInt(selectedItemId);
   });
-  //   console.table(chosenCharacter);
-  //   console.log(chosenCharacter.name);
-}),
-  // ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ //
 
-  // nasa //
+  const cardImg = insertCardImg(nasaImages);
+  renderItemCard([chosenItemCard], cardImg);
 
-  // get random index for items(images)-array
-  function getRandomImgIndex(num) {
-    const randomIndex = Math.floor(Math.random() * num + 1);
-    return randomIndex;
-  });
+  console.log(cardImg);
+});
+
+// ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ //
+
+// nasa //
+
+// get random index for items(images)-array
+function getRandomImgIndex(num) {
+  const randomIndex = Math.floor(Math.random() * num);
+  return randomIndex;
+}
 
 // ------------------------------------------------------------ //
 
@@ -324,35 +354,30 @@ async function getNasaImagesBySearchWord(searchWord) {
 // pass nasaImages as argument to extract different instances/constellations/ways to get image/es
 function getImageSetup(nasaImages, index) {
   const cardImages = nasaImages.collection.items[index].links[0].href;
-
+  console.log(cardImages);
   return cardImages;
 }
 
 // ------------------------------------------------------------ //
 
 // render cardImg in card-template
-function insertCardImg(nasaImages, searchWord, imageclass, index = null) {
-  getNasaImagesBySearchWord(searchWord);
-
+function insertCardImg(nasaImages, index = null) {
   if (index === null) {
-    const numberOfImages = nasaImages.collection.items.length - 1;
+    const numberOfImages = nasaImages.collection.items.length;
     const randomIndex = getRandomImgIndex(numberOfImages);
     index = randomIndex;
   }
 
   const cardImg = getImageSetup(nasaImages, index);
-
-  const figureImage = document.querySelector(imageclass);
-
-  figureImage.setAttribute("src", cardImg);
+  return cardImg;
 }
 
 // ------------------------------------------------------------ //
 
 // call function for different card-categories
-insertCardImg("star cluster", ".bookImgClass", 2);
-insertCardImg("planet horizon", ".characterImgClass");
-insertCardImg("supernova Remnant", ".itemImgClass");
+// insertCardImg("star cluster", ".bookImgClass", 2);
+// insertCardImg("planet horizon", ".characterImgClass");
+// insertCardImg("supernova Remnant", ".itemImgClass");
 
 // ------------------------------------------------------------ //
 
@@ -370,8 +395,7 @@ async function setBackgroundImg() {
   body.style.backgroundImage = `url(${backgroundImg})`;
 }
 
-setBackgroundImg();
-
 // ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ //
 
 // FUNCTION CALLS //
+setBackgroundImg();
