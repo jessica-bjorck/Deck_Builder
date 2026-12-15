@@ -267,7 +267,6 @@ bookButton.addEventListener("click", async () => {
   //   renderRadioItemTemplate(items);
   //   change visibility => show next field
   radioCharacters.classList.remove("hidden");
-
   fieldContainerCharacters.classList.remove("hidden");
 });
 

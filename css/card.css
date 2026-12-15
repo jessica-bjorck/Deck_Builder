@@ -68,3 +68,7 @@
   background-color: rgb(245, 233, 201);
   border: solid 16px rgb(253, 253, 255);
 }
+
+/* desctop view cards*/
+@media (min-width: 768px) {
+}
