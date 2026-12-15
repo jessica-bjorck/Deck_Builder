@@ -1,6 +1,7 @@
 /* fieldset template */
 .fieldContainerCharacters {
   display: none;
+  height: 100%;
 }
 
 .fieldContainerItems {
