@@ -20,7 +20,6 @@ h3 {
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  /* test values */
   border-radius: 5px;
   background-color: var(--cold-white);
   /* with and height ratio 1:1.4  */
