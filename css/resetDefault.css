@@ -23,3 +23,11 @@ img {
   display: block;
   width: 100%;
 }
+
+fieldset {
+  border: none;
+}
+
+button {
+  border: none;
+}

@@ -263,11 +263,12 @@ bookButton.addEventListener("click", async () => {
 
   //   pass selected book into filter-function
   renderRadioCharacters(filteredCharactersArray);
+
   //   renderRadioItemTemplate(items);
   //   change visibility => show next field
-  radioCharacters.style.display = "block";
+  radioCharacters.classList.remove("hidden");
 
-  fieldContainerCharacters.style.display = "block";
+  fieldContainerCharacters.classList.remove("hidden");
 });
 
 // ------------------------------------------------------------ //
@@ -293,8 +294,8 @@ characterButton.addEventListener("click", async () => {
 
   renderRadioItemTemplate(items);
   //   make next part of form available
-  radioItems.style.display = "block";
-  fieldContainerItems.style.display = "block";
+  radioItems.classList.remove("hidden");
+  fieldContainerItems.classList.remove("hidden");
 
   // find matching character-id
   const chosenCharacter = characters.find((character) => {

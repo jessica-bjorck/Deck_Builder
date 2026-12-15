@@ -1,6 +1,77 @@
 .deckBuilderForm {
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
   width: 100%;
+  height: 100%;
+
   /* background-color: rgb(41, 36, 74); */
 }
+
+button {
+  font-size: 16px;
+  font-family: Arial, Helvetica, sans-serif;
+  margin-block: 12px;
+  position: relative;
+  margin-right: 0;
+  padding-inline: 12px;
+  padding-block: 6px;
+  border-radius: 5px;
+  box-shadow: 1px 1px 1px midnightblue;
+}
+
+button:hover {
+  box-shadow: 2px 2px 3px midnightblue;
+}
+
+fieldset {
+  border-block: solid 2px midnightBlue;
+  padding: 16px;
+}
+
+.fieldContainerItems,
+.fieldContainerCharacters,
+.fieldContainer {
+  border-radius: 10px;
+  animation: fadeIn 0.2s ease-out;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* radio buttons */
+
+.radioBooks,
+.radioCharacters,
+.radioItems {
+  display: grid;
+  grid-template-columns: repeat(3, 2fr 1fr);
+  align-items: center;
+  gap: 16px;
+  align-items: center;
+  align-self: center;
+  border: solid 1px white;
+  /* border: 4px midnightblue; */
+}
+
+/* todo:how to style differently? */
+input[type="radio"]:checked .radioButtonCharacter {
+  accent-color: magenta;
+}
+
+input[type="radio"] {
+  width: 18px;
+  height: 18px;
+}
+
+input[type="radio"]:checked {
+  accent-color: #1e00f9;
+}
+
+/* turn parts of form on/off */
+/* todo: implement in eventlisteners */
+.hidden {
+  display: none;
+}
+
+/* @media {
+} */
