@@ -59,3 +59,4 @@
 - animations, especially how the cards are displayed
 - more categories
 - add cards to radio-buttons (choose cards directly)
+- color-style form-field categories in different color? Give each category its own color-code
