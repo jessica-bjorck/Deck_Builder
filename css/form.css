@@ -75,4 +75,15 @@ input[type="radio"]:checked {
 
 /* desktop view */
 @media (min-width: 768px) {
+  .radioBooks,
+  .radioCharacters,
+  .radioItems {
+    grid-template-columns: 2fr 1fr;
+    border: solid 2px white;
+  }
+  .deckBuilderForm {
+    display: flex;
+    flex-direction: column;
+    grid-template-columns: 1fr;
+  }
 }
