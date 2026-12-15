@@ -132,7 +132,8 @@ function createRadioTemplate(
   const radioTemplate = document.querySelector(".radioTemplate");
 
   //   remove characters from previous chocie of book => render the newly chosen book
-  fieldsetContainer.replaceChildren();
+  const legend = fieldsetContainer.querySelector("legend");
+  fieldsetContainer.replaceChildren(legend);
 
   categoryArray.forEach((category) => {
     // clone radio-button template
@@ -268,6 +269,11 @@ bookButton.addEventListener("click", async () => {
   //   change visibility => show next field
   radioCharacters.classList.remove("hidden");
   fieldContainerCharacters.classList.remove("hidden");
+
+  //   scroll the new part of form into view
+  radioCharacters.scrollIntoView({ behavior: "smooth", block: "center" });
+  //   highlight new fieldset-border
+  radioBooks.style.borderColor = "gray";
 });
 
 // ------------------------------------------------------------ //
@@ -296,12 +302,17 @@ characterButton.addEventListener("click", async () => {
   radioItems.classList.remove("hidden");
   fieldContainerItems.classList.remove("hidden");
 
-  // find matching character-id
+  // find matching character-id and render card
   const chosenCharacter = characters.find((character) => {
     return character.id === selectedCharacterId;
   });
   const cardImg = insertCardImg(nasaImages);
   renderCharacterCard([chosenCharacter], cardImg);
+
+  //   scroll to chosen/created card
+  radioItems.scrollIntoView({ behavior: "smooth", block: "center" });
+  //   make previous fieldset-border gray
+  radioCharacters.style.borderColor = "gray";
 });
 
 // ------------------------------------------------------------ //
@@ -323,7 +334,9 @@ itemButton.addEventListener("click", async () => {
   const cardImg = insertCardImg(nasaImages);
   renderItemCard([chosenItemCard], cardImg);
 
-  console.log(cardImg);
+  //   scroll card into view
+  const cardContainer = document.querySelector(".cardTemplateContainer");
+  cardContainer.scrollIntoView({ behavior: "smooth", block: "center" });
 });
 
 // ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ //
@@ -332,7 +345,7 @@ itemButton.addEventListener("click", async () => {
 
 // get random index for items(images)-array
 function getRandomImgIndex(num) {
-  const randomIndex = Math.floor(Math.random() * num);
+  const randomIndex = Math.floor(Math.random() * num + 1);
   return randomIndex;
 }
 
@@ -363,7 +376,12 @@ function getImageSetup(nasaImages, index) {
 function insertCardImg(nasaImages, index = null) {
   if (index === null) {
     const numberOfImages = nasaImages.collection.items.length;
-    const randomIndex = getRandomImgIndex(numberOfImages);
+    const randomIndex = getRandomImgIndex(numberOfImages - 1);
+
+    if (numberOfImages < 2) {
+      randomIndex = 0;
+    }
+
     index = randomIndex;
   }
 

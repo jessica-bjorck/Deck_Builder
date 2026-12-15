@@ -1,6 +1,6 @@
 .deckBuilderForm {
   display: flex;
-  flex-direction: row;
+  flex-direction: column;
   width: 100%;
   height: 100%;
 
@@ -11,21 +11,28 @@ button {
   font-size: 16px;
   font-family: Arial, Helvetica, sans-serif;
   margin-block: 12px;
-  position: relative;
-  margin-right: 0;
   padding-inline: 12px;
   padding-block: 6px;
   border-radius: 5px;
-  box-shadow: 1px 1px 1px midnightblue;
+  box-shadow: 1px 1px 1px var(--background-color-main);
+  color: var(--deep-blue);
 }
 
 button:hover {
-  box-shadow: 2px 2px 3px midnightblue;
+  box-shadow: 2px 2px 3px var(--background-color-main);
+  color: var(--accent-tardis-blue);
+  font-weight: 900;
 }
 
 fieldset {
-  border-block: solid 2px midnightBlue;
   padding: 16px;
+  padding-bottom: 18px;
+}
+
+legend {
+  font-size: 12px;
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--text-shadow-yellow);
 }
 
 .fieldContainerItems,
@@ -36,27 +43,34 @@ fieldset {
   display: flex;
   flex-direction: column;
   align-items: center;
+  margin-bottom: 32px;
 }
 
 /* radio buttons */
+.radioBooks label,
+.radioCharacters label,
+.radioItems label {
+  font-size: 18px;
+  padding-block: 6px;
+  font-family: "Gill Sans", "Gill Sans MT", Calibri, "Trebuchet MS", sans-serif;
+  font-weight: 600;
+}
 
 .radioBooks,
 .radioCharacters,
 .radioItems {
   display: grid;
-  grid-template-columns: repeat(3, 2fr 1fr);
+  grid-template-columns: 1fr 1fr;
   align-items: center;
   gap: 16px;
-  align-items: center;
-  align-self: center;
-  border: solid 1px white;
-  /* border: 4px midnightblue; */
+  align-self: stretch;
+  border: solid 2px var(--soft-white);
 }
 
 /* todo:how to style differently? */
 /* input[type="radio"]:checked .radioButtonCharacter {
   accent-color: magenta;
-} */
+  } */
 
 input[type="radio"] {
   width: 18px;
@@ -75,12 +89,28 @@ input[type="radio"]:checked {
 
 /* desktop view */
 @media (min-width: 768px) {
-  .radioBooks,
+  .radioBooks label,
+  .radioCharacters label,
+  .radioItems label {
+    font-size: 24px;
+    padding-block: 8px;
+  }
+
+  legend {
+    font-size: 18px;
+  }
+
+  .radioBooks {
+    grid-template-columns: repeat(3, 4fr 1fr);
+    border: solid 4px var(--soft-white);
+  }
+
   .radioCharacters,
   .radioItems {
-    grid-template-columns: 2fr 1fr;
-    border: solid 2px white;
+    grid-template-columns: repeat(4, 4fr 1fr);
+    border: solid 4px var(--soft-white);
   }
+
   .deckBuilderForm {
     display: flex;
     flex-direction: column;

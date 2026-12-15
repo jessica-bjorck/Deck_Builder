@@ -5,6 +5,7 @@ body {
   align-items: center;
   width: 100%;
   height: 100%;
+  margin-bottom: 32px;
   position: relative;
   font-family: Georgia, "Times New Roman", Times, serif;
   background-color: var(--background-color-main);
@@ -21,28 +22,31 @@ section {
   justify-content: center;
   align-items: center;
   border-radius: 10px;
-  border: solid 6px white;
-  box-shadow: 2px 2px 3px rgb(4, 11, 98);
+  border: solid 14px var(--cold-white);
+  box-shadow: 2px 2px 3px var(--deep-blue);
 
   /* test-values */
   /* background-color: rgb(233, 110, 110); */
   background-color: var(--background-color-lavendel);
   opacity: 0.9;
-  padding: 32px;
+  padding: 24px;
+  margin-bottom: 32px;
 }
 
 h2 {
   /* test-values */
   color: var(--deep-blue);
+  text-shadow: 1px 1px var(--text-shadow-yellow);
   font-size: 32px;
   padding-bottom: 16px;
-  letter-spacing: 3px;
+  letter-spacing: 2px;
+  font-weight: 900;
 }
 
 /* desktop view main */
 @media (min-width: 768px) {
   section {
-    border: solid 6px white;
+    border: solid 32px var(--cold-white);
     padding: 32px;
   }
 
