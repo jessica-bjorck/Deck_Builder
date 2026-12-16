@@ -11,10 +11,11 @@
     <link rel="stylesheet" href="css/templates.css" />
     <link rel="stylesheet" href="css/card.css" />
     <link rel="stylesheet" href="css/footer.css" />
-    <script src="javascript/card.js" defer></script>
-    <script src="javascript/deck.js" defer></script>
+    <script src="javascript/events.js" defer></script>
     <script src="javascript/api.js" defer></script>
-    <script src="javascript/templates.js" defer></script>
+    <script src="javascript/images.js" defer></script>
+    <script src="javascript/cardtemplate.js" defer></script>
+    <script src="javascript/radiotemplate.js" defer></script>
     <script src="javascript/main.js" defer></script>
     <!-- <script src="documentation/tests.js" defer></script> -->
     <title>Cosmere Starter Deck Builder</title>
@@ -48,9 +49,17 @@
 
         <div class="fieldContainerItems hidden">
           <fieldset class="radioItems hidden">
-            <legend class="radioLegendItem">Choose an itemcard:</legend>
+            <legend class="radioLegendItem">Choose a fabrial:</legend>
           </fieldset>
           <button type="button" class="itemButton">Select fabrial</button>
+        </div>
+
+        <!-- fieldset for weapon-choice -->
+        <div class="fieldContainerWeapons hidden">
+          <fieldset class="radioWeapons hidden">
+            <legend class="radioLegendWeapon">Choose a weapon:</legend>
+          </fieldset>
+          <button type="button" class="weaponButton">Select weapon</button>
         </div>
       </form>
     </section>
@@ -67,25 +76,32 @@
           <img class="" src="" alt="" />
           <figcaption></figcaption>
         </figure>
-        <div class="cardListContainer">
-          <ul class="cardListClass">
-            <li></li>
-          </ul>
-        </div>
+        <span class="cardLabel"></span>
       </div>
     </template>
 
     <!-- Radio Template for books and characters: fill in dynamically with JS -->
     <template class="radioTemplate">
-      <label for=""></label>
-      <input type="radio" class="" id="" name="" />
+      <div class="radioInputContainer">
+        <input type="radio" class="" id="" name="" />
+        <label for=""></label>
+      </div>
     </template>
 
     <!-- Radio Template for itemcards -->
     <template class="radioItemTemplate">
-      <label for=""></label>
-      <input type="radio" class="radioItemClass" id="" name="item" />
+      <div class="radioInputContainer">
+        <input type="radio" class="radioItemClass" id="" name="item" />
+        <label for=""></label>
+      </div>
     </template>
-    <div class="itemCardContainer"></div>
+
+    <!-- Radio Template for weaponcards -->
+    <template class="radioWeaponTemplate">
+      <div class="radioInputContainer">
+        <input type="radio" class="radioWeaponClass" id="" name="weapon" />
+        <label for=""></label>
+      </div>
+    </template>
   </body>
 </html>

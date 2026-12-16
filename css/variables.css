@@ -1,0 +1,16 @@
+:root {
+  /* colors */
+  --background-color-lavendel: rgb(139, 139, 247);
+  --background-color-main: rgb(80, 4, 44);
+  --deep-blue: rgb(19, 19, 106);
+
+  --accent-tardis-blue: rgb(11, 11, 211);
+  --text-shadow-yellow: rgb(216, 181, 93);
+
+  --soft-white: rgb(253, 253, 223);
+  --cold-white: rgb(239, 253, 255);
+
+  --character-card-color: rgb(151, 222, 223);
+  --fabrial-card-color: rgb(245, 233, 201);
+  --weapons-card-color: rgb(108, 130, 255);
+}
