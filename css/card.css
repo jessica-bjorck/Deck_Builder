@@ -16,6 +16,13 @@ h3 {
   text-align: center;
 }
 
+.cardLabel {
+  text-align: center;
+  justify-self: stretch;
+  width: 100%;
+  margin-top: 16px;
+}
+
 .cardContainer {
   display: flex;
   flex-direction: column;
