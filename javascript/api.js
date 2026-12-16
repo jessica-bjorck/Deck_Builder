@@ -103,7 +103,13 @@ async function renderRadioBooks() {
 // render character-card
 function renderCharacterCard(characters, cardImg) {
   // call create card-template function
-  createCardTemplate(characters, "name", "characterImgClass", cardImg);
+  createCardTemplate(
+    characters,
+    "name",
+    "characterImgClass",
+    cardImg,
+    "Character",
+  );
 }
 
 // ------------------------------------------------------------ //
@@ -111,7 +117,7 @@ function renderCharacterCard(characters, cardImg) {
 // render item-card
 function renderItemCard(items, cardImg) {
   // create card
-  createCardTemplate(items, "name", "itemImgClass", cardImg);
+  createCardTemplate(items, "name", "itemImgClass", cardImg, "Fabrial");
 }
 
 // ------------------------------------------------------------ //
@@ -119,7 +125,7 @@ function renderItemCard(items, cardImg) {
 // render weapon-card
 function renderWeaponCard(weapons, cardImg) {
   // create card
-  createCardTemplate(weapons, "name", "weaponImgClass", cardImg);
+  createCardTemplate(weapons, "name", "weaponImgClass", cardImg, "Weapon");
 }
 
 // ------------------------------------------------------------ //
@@ -413,6 +419,8 @@ weaponButton.addEventListener("click", async () => {
     return parseInt(weapon.id) === parseInt(selectedWeaponId);
   });
 
+  const radioWeapons = document.querySelector(".radioWeapons");
+
   const cardImg = insertCardImg(nasaImages);
   renderItemCard([chosenWeaponCard], cardImg);
 
@@ -422,7 +430,6 @@ weaponButton.addEventListener("click", async () => {
   );
   cardTemplateContainer.scrollIntoView({ behavior: "smooth", block: "center" });
 
-  const radioWeapons = document.querySelector(".radioWeapons");
   radioWeapons.style.borderColor = "gray";
 });
 

@@ -1,14 +1,50 @@
 [
   {
     "id": 1,
-    "name": "spear"
+    "name": "Crossbow"
   },
   {
     "id": 2,
-    "name": "Soulcaster"
+    "name": "Greatsword"
   },
   {
     "id": 3,
+    "name": "Javelin"
+  },
+  {
+    "id": 4,
+    "name": "Lilinum's Shardblade"
+  },
+  {
+    "id": 5,
+    "name": "Longspear"
+  },
+  {
+    "id": 6,
+    "name": "Longsword"
+  },
+  {
+    "id": 7,
+    "name": "Mace"
+  },
+  {
+    "id": 8,
+    "name": "Poleaxe"
+  },
+  {
+    "id": 9,
+    "name": "Raysium knife"
+  },
+  {
+    "id": 10,
     "name": "Shardblade"
+  },
+  {
+    "id": 11,
+    "name": "Sling"
+  },
+  {
+    "id": 12,
+    "name": "Staff"
   }
 ]

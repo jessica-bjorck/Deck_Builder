@@ -1,14 +1,30 @@
 [
   {
     "id": 1,
-    "name": "Painrial"
+    "name": "Alerter"
   },
   {
     "id": 2,
-    "name": "Soulcaster"
+    "name": "Drainer"
   },
   {
     "id": 3,
-    "name": "ShardBlade"
+    "name": "Emotion bracelet"
+  },
+  {
+    "id": 4,
+    "name": "Heatrial"
+  },
+  {
+    "id": 5,
+    "name": "Painrial"
+  },
+  {
+    "id": 6,
+    "name": "Soulcaster"
+  },
+  {
+    "id": 7,
+    "name": "Spanreeds"
   }
 ]
