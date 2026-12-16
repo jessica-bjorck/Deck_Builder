@@ -3,11 +3,10 @@
   flex-direction: column;
   width: 100%;
   height: 100%;
-
-  /* background-color: rgb(41, 36, 74); */
 }
 
 button {
+  width: 164px;
   font-size: 16px;
   font-family: Arial, Helvetica, sans-serif;
   margin-block: 12px;
@@ -44,6 +43,7 @@ legend {
   display: flex;
   flex-direction: column;
   align-items: center;
+  align-self: stretch;
   margin-bottom: 32px;
 }
 
@@ -52,8 +52,7 @@ legend {
 .radioCharacters label,
 .radioItems label,
 .radioWeapons label {
-  font-size: 18px;
-  padding-block: 6px;
+  font-size: 16px;
   font-family: "Gill Sans", "Gill Sans MT", Calibri, "Trebuchet MS", sans-serif;
   font-weight: 600;
 }
@@ -68,24 +67,23 @@ legend {
   gap: 16px;
   align-self: stretch;
   border: solid 2px var(--soft-white);
+  background-color: rgb(184, 182, 255);
+  border-radius: 20px;
 }
 
-/* todo:how to style differently? */
-/* input[type="radio"]:checked .radioButtonCharacter {
-  accent-color: magenta;
-  } */
-
+/* styling of radio-buttons */
 input[type="radio"] {
-  width: 18px;
-  height: 18px;
+  width: 16px;
+  height: 16px;
 }
 
 input[type="radio"]:checked {
-  accent-color: #1e00f9;
+  accent-color: var(--text-shadow-yellow);
 }
 
 .radioInputContainer {
-  padding-block: 8px;
+  padding-block: 2px;
+  width: 100%;
   display: flex;
   flex-direction: row;
   justify-content: left;
@@ -104,8 +102,8 @@ input[type="radio"]:checked {
   .radioCharacters label,
   .radioItems label,
   .radioWeapons label {
-    font-size: 24px;
-    padding-block: 8px;
+    font-size: 20px;
+    padding-block: 6px;
   }
 
   legend {
@@ -113,15 +111,14 @@ input[type="radio"]:checked {
   }
 
   .radioInputContainer {
-    padding-inline: 16px;
-    padding-block: 8px;
+    padding-block: 0px;
   }
 
-  .radioBooks {
-    grid-template-columns: repeat(3, 1fr);
-    border: solid 4px var(--soft-white);
+  .radioInputContainer label {
+    text-align: left;
   }
 
+  .radioBooks,
   .radioCharacters,
   .radioItems,
   .radioWeapons {

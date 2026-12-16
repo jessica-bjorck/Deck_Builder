@@ -22,17 +22,15 @@ section {
   justify-content: center;
   align-items: center;
   border-radius: 10px;
-  border: solid 14px var(--cold-white);
+  border: solid 12px var(--cold-white);
   box-shadow: 2px 2px 3px var(--deep-blue);
-
   background-color: var(--background-color-lavendel);
   opacity: 0.9;
   padding: 24px;
-  margin-bottom: 32px;
+  margin-bottom: 100px;
 }
 
 h2 {
-  /* test-values */
   color: var(--deep-blue);
   text-shadow: 1px 1px var(--text-shadow-yellow);
   font-size: 32px;
@@ -44,8 +42,9 @@ h2 {
 /* desktop view main */
 @media (min-width: 768px) {
   section {
-    border: solid 32px var(--cold-white);
+    border: solid 24px var(--cold-white);
     padding: 32px;
+    width: 70vw;
   }
 
   h2 {
