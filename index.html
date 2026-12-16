@@ -48,9 +48,17 @@
 
         <div class="fieldContainerItems hidden">
           <fieldset class="radioItems hidden">
-            <legend class="radioLegendItem">Choose an itemcard:</legend>
+            <legend class="radioLegendItem">Choose a fabrial:</legend>
           </fieldset>
-          <button type="button" class="itemButton">Select itemcard</button>
+          <button type="button" class="itemButton">Select fabrial</button>
+        </div>
+
+        <!-- fieldset for weapon-choice -->
+        <div class="fieldContainerWeapons hidden">
+          <fieldset class="radioWeapons hidden">
+            <legend class="radioLegendWeapon">Choose a weapon:</legend>
+          </fieldset>
+          <button type="button" class="weaponButton">Select weapon</button>
         </div>
       </form>
     </section>
@@ -85,6 +93,14 @@
     <template class="radioItemTemplate">
       <div class="radioInputContainer">
         <input type="radio" class="radioItemClass" id="" name="item" />
+        <label for=""></label>
+      </div>
+    </template>
+
+    <!-- Radio Template for weaponcards -->
+    <template class="radioWeaponTemplate">
+      <div class="radioInputContainer">
+        <input type="radio" class="radioWeaponClass" id="" name="weapon" />
         <label for=""></label>
       </div>
     </template>
