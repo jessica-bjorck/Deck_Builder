@@ -10,6 +10,7 @@ h1 {
   font-size: 42px;
   color: var(--soft-white);
   text-shadow: 2px 2px 0.5px var(--accent-tardis-blue);
+  padding-inline: 12px;
 }
 
 p {
@@ -21,6 +22,10 @@ p {
 
 /* desktop view */
 @media (min-width: 768px) {
+  header {
+    padding-block: 64px;
+  }
+
   h1 {
     font-size: 56px;
   }
