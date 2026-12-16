@@ -1,22 +1,23 @@
-// EventListeners Buttons
+// ------------------------------------------------------------ //
 
-// Choose book
-// const bookButton = document.querySelector(".bookButton");
+// filter characters by choice of book
+function filterCharactersByBooks(bookChoiceId, characters, books) {
+  // find book matching the selected book (by id)
+  const selectedBook = books.find((book) => book.id === bookChoiceId);
 
-// const radioBooks = document.querySelectorAll(".radioBooks");
+  // get the selected books Characters-array
+  let charactersFullString = selectedBook.characters;
+  console.log(charactersFullString);
 
-// radioBooks.addEventListener("change", (event) => {
-//   const selectedBookId = event.target.value;
+  //   create a mapped array where slice => removes "/api/characters/" from value of character-id in books-array
+  const characterIds = charactersFullString.map((characterId) => {
+    return characterId.slice(16);
+  });
 
-//   console.log(selectedBookId);
-// });
+  const filteredCharacters = characters.filter((character) =>
+    characterIds.includes(character.id),
+  );
 
-// const radioBooks = document.querySelector(".radioBooks");
-
-// radioBooks.addEventListener("change", (event) => {
-//   const selectedBookId = event.target.value;
-
-//   console.log(selectedBookId);
-// });
-
-// FUNCTION CALLS //
+  console.log(filteredCharacters);
+  return filteredCharacters;
+}
