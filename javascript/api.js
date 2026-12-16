@@ -260,6 +260,7 @@ function createCardTemplate(
   categorySpecificProp,
   imageClass,
   cardImg,
+  type,
 ) {
   const cardTemplate = document.querySelector(".cardTemplate");
 
@@ -269,6 +270,7 @@ function createCardTemplate(
     // get h3-element
     cloneCardTemplate.querySelector(".cardHeading").textContent =
       category[categorySpecificProp];
+    cloneCardTemplate.querySelector(".cardLabel").textContent = type;
     cloneCardTemplate.querySelector("img").className = imageClass;
     cloneCardTemplate.querySelector("img").src = cardImg;
 
@@ -422,7 +424,7 @@ weaponButton.addEventListener("click", async () => {
   const radioWeapons = document.querySelector(".radioWeapons");
 
   const cardImg = insertCardImg(nasaImages);
-  renderItemCard([chosenWeaponCard], cardImg);
+  renderWeaponCard([chosenWeaponCard], cardImg);
 
   //   scroll cards into view
   const cardTemplateContainer = document.querySelector(
