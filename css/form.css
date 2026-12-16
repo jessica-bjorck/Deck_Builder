@@ -36,6 +36,7 @@ legend {
 }
 
 .fieldContainerItems,
+.fieldContainerWeapons,
 .fieldContainerCharacters,
 .fieldContainer {
   border-radius: 10px;
@@ -49,7 +50,8 @@ legend {
 /* radio buttons */
 .radioBooks label,
 .radioCharacters label,
-.radioItems label {
+.radioItems label,
+.radioWeapons label {
   font-size: 18px;
   padding-block: 6px;
   font-family: "Gill Sans", "Gill Sans MT", Calibri, "Trebuchet MS", sans-serif;
@@ -58,7 +60,8 @@ legend {
 
 .radioBooks,
 .radioCharacters,
-.radioItems {
+.radioItems,
+.radioWeapons {
   display: grid;
   grid-template-columns: 1fr;
   align-items: center;
@@ -99,7 +102,8 @@ input[type="radio"]:checked {
 @media (min-width: 768px) {
   .radioBooks label,
   .radioCharacters label,
-  .radioItems label {
+  .radioItems label,
+  .radioWeapons label {
     font-size: 24px;
     padding-block: 8px;
   }
@@ -119,7 +123,8 @@ input[type="radio"]:checked {
   }
 
   .radioCharacters,
-  .radioItems {
+  .radioItems,
+  .radioWeapons {
     grid-template-columns: repeat(3, 1fr);
     border: solid 4px var(--soft-white);
   }

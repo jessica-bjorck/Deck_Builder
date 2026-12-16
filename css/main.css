@@ -24,6 +24,7 @@ section {
   border-radius: 10px;
   border: solid 14px var(--cold-white);
   box-shadow: 2px 2px 3px var(--deep-blue);
+
   background-color: var(--background-color-lavendel);
   opacity: 0.9;
   padding: 24px;

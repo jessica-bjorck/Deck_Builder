@@ -77,6 +77,14 @@ async function getItems() {
 }
 // ------------------------------------------------------------ //
 
+async function getWeapons() {
+  const response = await fetch("./data/weapons.json");
+  let weapons = await response.json();
+
+  return weapons;
+}
+// ------------------------------------------------------------ //
+
 async function renderRadioBooks() {
   const books = await getBooks();
 
@@ -104,6 +112,14 @@ function renderCharacterCard(characters, cardImg) {
 function renderItemCard(items, cardImg) {
   // create card
   createCardTemplate(items, "name", "itemImgClass", cardImg);
+}
+
+// ------------------------------------------------------------ //
+
+// render weapon-card
+function renderWeaponCard(weapons, cardImg) {
+  // create card
+  createCardTemplate(weapons, "name", "weaponImgClass", cardImg);
 }
 
 // ------------------------------------------------------------ //
@@ -177,6 +193,30 @@ function renderRadioItemTemplate(items) {
     const radioItems = document.querySelector(".radioItems");
 
     radioItems.appendChild(cloneRadioItemTemplate);
+  });
+}
+
+// ------------------------------------------------------------ //
+
+function renderRadioWeaponTemplate(weapons) {
+  const radioWeaponTemplate = document.querySelector(".radioWeaponTemplate");
+
+  weapons.forEach((weapon) => {
+    // clone radioItembutton template (reuse item-template)
+    const cloneRadioWeaponTemplate =
+      radioWeaponTemplate.content.cloneNode(true);
+
+    // insert weapon-name
+    cloneRadioWeaponTemplate.querySelector("label").textContent = weapon.name;
+
+    // insert attribute-values
+    cloneRadioWeaponTemplate.querySelector("label").htmlFor = weapon.id;
+    cloneRadioWeaponTemplate.querySelector("input").id = weapon.id;
+
+    // insert radio-group in fieldset container
+    const radioWeapons = document.querySelector(".radioWeapons");
+
+    radioWeapons.appendChild(cloneRadioWeaponTemplate);
   });
 }
 
@@ -286,7 +326,6 @@ characterButton.addEventListener("click", async () => {
   const characters = await getCharacters();
   const items = await getItems();
   const nasaImages = await getNasaImagesBySearchWord("Pillars of creation");
-  const worlds = await getWorlds();
 
   const selectedCharacter = document.querySelector(
     "input[name='character']:checked",
@@ -311,22 +350,37 @@ characterButton.addEventListener("click", async () => {
 
   //   scroll to chosen/created card
   radioItems.scrollIntoView({ behavior: "smooth", block: "center" });
+
   //   make previous fieldset-border gray
   radioCharacters.style.borderColor = "gray";
 });
 
 // ------------------------------------------------------------ //
 
+// Event to item-button
 const itemButton = document.querySelector(".itemButton");
 
 itemButton.addEventListener("click", async () => {
   const items = await getItems();
+  const weapons = await getWeapons();
   const nasaImages = await getNasaImagesBySearchWord("Supernova remnant");
 
   //   get the pressed/chosen radio-button
   const selectedItem = document.querySelector("input[name='item']:checked");
   const selectedItemId = selectedItem.id;
   //   find matching item in items-array
+
+  //  get elements that contain weapons
+  const radioWeapons = document.querySelector(".radioWeapons");
+  const fieldContainerWeapons = document.querySelector(
+    ".fieldContainerWeapons",
+  );
+  renderRadioWeaponTemplate(weapons);
+
+  //   make next part of form available
+  radioWeapons.classList.remove("hidden");
+  fieldContainerWeapons.classList.remove("hidden");
+
   const chosenItemCard = items.find((item) => {
     return parseInt(item.id) === parseInt(selectedItemId);
   });
@@ -334,9 +388,42 @@ itemButton.addEventListener("click", async () => {
   const cardImg = insertCardImg(nasaImages);
   renderItemCard([chosenItemCard], cardImg);
 
-  //   scroll card into view
-  const cardContainer = document.querySelector(".cardTemplateContainer");
-  cardContainer.scrollIntoView({ behavior: "smooth", block: "center" });
+  //   scroll weapon-field into view
+  radioWeapons.scrollIntoView({ behavior: "smooth", block: "center" });
+
+  const radioItems = document.querySelector(".radioItems");
+  radioItems.style.borderColor = "gray";
+});
+
+// ------------------------------------------------------------ //
+
+// Event weapon-button
+const weaponButton = document.querySelector(".weaponButton");
+
+weaponButton.addEventListener("click", async () => {
+  const weapons = await getWeapons();
+  const nasaImages = await getNasaImagesBySearchWord("Supernova");
+
+  //   get the pressed/chosen radio-button
+  const selectedWeapon = document.querySelector("input[name='weapon']:checked");
+  const selectedWeaponId = selectedWeapon.id;
+
+  //   find matching item in items-array
+  const chosenWeaponCard = weapons.find((weapon) => {
+    return parseInt(weapon.id) === parseInt(selectedWeaponId);
+  });
+
+  const cardImg = insertCardImg(nasaImages);
+  renderItemCard([chosenWeaponCard], cardImg);
+
+  //   scroll cards into view
+  const cardTemplateContainer = document.querySelector(
+    ".cardTemplateContainer",
+  );
+  cardTemplateContainer.scrollIntoView({ behavior: "smooth", block: "center" });
+
+  const radioWeapons = document.querySelector(".radioWeapons");
+  radioWeapons.style.borderColor = "gray";
 });
 
 // ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ //
@@ -388,13 +475,6 @@ function insertCardImg(nasaImages, index = null) {
   const cardImg = getImageSetup(nasaImages, index);
   return cardImg;
 }
-
-// ------------------------------------------------------------ //
-
-// call function for different card-categories
-// insertCardImg("star cluster", ".bookImgClass", 2);
-// insertCardImg("planet horizon", ".characterImgClass");
-// insertCardImg("supernova Remnant", ".itemImgClass");
 
 // ------------------------------------------------------------ //
 

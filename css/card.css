@@ -13,13 +13,13 @@
 h3 {
   font-size: 18px;
   padding-bottom: 16px;
+  text-align: center;
 }
 
 .cardContainer {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  align-items: center;
   border-radius: 5px;
   background-color: var(--cold-white);
   /* with and height ratio 1:1.4  */
@@ -71,10 +71,16 @@ h3 {
   border: solid 16px var(--cold-white);
 }
 
+.cardContainer:has(.weaponImgClass) {
+  background-color: var(--weapons-card-color);
+  border: solid 16px var(--cold-white);
+}
+
 /* animate parts of form appearing */
 .fieldContainer:not(.hidden),
 .fieldContainerCharacters:not(.hidden),
-.fieldContainerItems:not(.hidden) {
+.fieldContainerItems:not(.hidden),
+.fieldContainerWeapons:not(.hidden) {
   animation: fade in 500ms ease-out;
 }
 
